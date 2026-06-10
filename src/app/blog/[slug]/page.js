@@ -137,12 +137,7 @@ export default function ArticlePage() {
                   onMouseLeave={e => e.currentTarget.style.color = '#555'}>
                   <ArrowLeft size={12} /> All Articles
                 </Link>
-                <a href="https://github.com/shawkath73" target="_blank" rel="noopener noreferrer"
-                  style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'Space Mono, monospace', fontSize: 11, fontWeight: 700, color: '#8b0000', textTransform: 'uppercase', letterSpacing: '0.1em', transition: 'color 0.08s' }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#c00'}
-                  onMouseLeave={e => e.currentTarget.style.color = '#8b0000'}>
-                  <Github size={12} /> View on GitHub
-                </a>
+
               </div>
             </motion.article>
             <div /> {/* right spacer */}
