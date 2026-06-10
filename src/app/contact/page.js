@@ -85,7 +85,7 @@ export default function ContactPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 3, marginBottom: 80 }}>
 
             {/* Info card */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }}>
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} style={{ height: '100%' }}>
               <div style={{ background: '#0f0f0f', border: '1.5px solid #1e1e1e', padding: 36, height: '100%' }}>
                 <h3 style={{ fontFamily: 'Space Mono, monospace', fontSize: 13, fontWeight: 700, marginBottom: 28, color: '#f0ede8', textTransform: 'uppercase', letterSpacing: '0.1em', borderBottom: '1.5px solid #1e1e1e', paddingBottom: 16 }}>
                   Contact Info
@@ -127,8 +127,8 @@ export default function ContactPage() {
             </motion.div>
 
             {/* Form */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1}>
-              <form onSubmit={handleSubmit} style={{ background: '#0f0f0f', border: '1.5px solid #1e1e1e', padding: 36 }}>
+            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1} style={{ height: '100%' }}>
+              <form onSubmit={handleSubmit} style={{ background: '#0f0f0f', border: '1.5px solid #1e1e1e', padding: 36, height: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
                   <div>
                     <label style={{ display: 'block', fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#444', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Name</label>
@@ -139,9 +139,9 @@ export default function ContactPage() {
                     <input className="input-field" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="john@example.com" required />
                   </div>
                 </div>
-                <div style={{ marginBottom: 24 }}>
+                <div style={{ marginBottom: 24, flex: 1, display: 'flex', flexDirection: 'column' }}>
                   <label style={{ display: 'block', fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#444', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 8 }}>Message</label>
-                  <textarea className="input-field" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Tell me about your project..." required rows={5} style={{ resize: 'none' }} />
+                  <textarea className="input-field" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Tell me about your project..." required rows={5} style={{ resize: 'none', flex: 1 }} />
                 </div>
                 <motion.button type="submit" className="btn-primary"
                   whileTap={{ scale: 0.97 }}

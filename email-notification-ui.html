@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Notification — Email Template Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #080808;
+      --white:   #f0ede8;
+      --red:     #8b0000;
+      --red-lt:  #a80000;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      padding: 40px 20px;
+
+      /* grid bg */
+      background-image:
+        linear-gradient(to right,  rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ── Card shell ── */
+    .email-card {
+      width: min(520px, 100%);
+      background: #0a0a0a;
+      border: 2px solid #1e1e1e;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    /* red top accent */
+    .email-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Card header ── */
+    .card-header {
+      padding: 22px 28px 18px;
+      border-bottom: 1.5px solid #1a1a1a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-dot {
+      width: 8px; height: 8px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .header-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--red);
+    }
+
+    .header-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    /* ── Intro text ── */
+    .card-intro {
+      padding: 20px 28px;
+      font-size: 12px;
+      color: #666;
+      line-height: 1.8;
+      border-bottom: 1px dashed #1e1e1e;
+    }
+
+    .card-intro strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    /* ── Message block ── */
+    .msg-block {
+      padding: 24px 28px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      border-bottom: 1px dashed #1e1e1e;
+    }
+
+    /* avatar */
+    .avatar {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      background: #111;
+      border: 1.5px solid #2a2a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      position: relative;
+    }
+
+    /* red corner accent on avatar */
+    .avatar::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; right: -1px;
+      width: 10px; height: 10px;
+      background: var(--red);
+    }
+
+    .msg-content { flex: 1; min-width: 0; }
+
+    .msg-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .msg-time {
+      font-size: 10px;
+      color: #3a3a3a;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .msg-text {
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.8;
+      border-left: 2px solid var(--red);
+      padding-left: 12px;
+    }
+
+    /* ── Footer ── */
+    .card-footer {
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-hint {
+      font-size: 9px;
+      color: #2a2a2a;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .reply-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border: 2px solid var(--white);
+      box-shadow: 4px 4px 0px var(--white);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s, box-shadow 0.08s, background 0.1s;
+    }
+    .reply-btn:hover {
+      background: var(--red-lt);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--white);
+    }
+    .reply-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="email-card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div>
+        <div class="header-label">// New Message</div>
+        <div class="header-title">Contact Notification</div>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <div class="card-intro">
+      A message by <strong>{{name}}</strong> has been received.
+      Kindly respond at your earliest convenience.
+    </div>
+
+    <!-- Message -->
+    <div class="msg-block">
+      <div class="avatar" role="img" aria-label="Sender avatar">👤</div>
+      <div class="msg-content">
+        <div class="msg-name">{{name}}</div>
+        <div class="msg-time">{{time}}</div>
+        <p class="msg-text">{{message}}</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer">
+      <span class="footer-hint">// portfolio.shawkath.dev</span>
+      <a href="mailto:shawkathvimuhammed@gmail.com" class="reply-btn">
+        Reply ↗
+      </a>
+    </div>
+
+  </div>
+
+</body>
+</html>
