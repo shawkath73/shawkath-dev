@@ -43,7 +43,7 @@ function HireBadge() {
 
 /* ── Ticker ── */
 function Ticker() {
-  const items = ["Full-Stack Developer", "UI / UX Designer", "React Specialist", "Open to Work", "Based in Kerala", "Building for the Web"];
+  const items = ["Full-Stack Developer", "Continuos Learner", "Open to Work", "Based in Kerala,India", "Building for the Web"];
   const doubled = [...items, ...items];
   return (
     <div className="ticker-wrap">
@@ -140,7 +140,7 @@ function Loader() {
             Muhammed Shawkath V I
           </h1>
           <p style={{
-            fontFamily: 'Space Mono, monospace', fontSize: 10,
+            fontFamily: 'Space Mono, monospace', fontSize: 15,
             color: '#3a3a3a', textTransform: 'uppercase',
             letterSpacing: '0.1em', marginBottom: 32,
           }}>
@@ -252,10 +252,11 @@ export default function Home() {
             id="home"
             style={{ minHeight: '88vh', display: 'flex', alignItems: 'stretch', position: 'relative', overflow: 'hidden' }}
           >
+
             <div className="grid-bg" style={{ display: 'grid', gridTemplateColumns: '50% 50%', width: '100%', alignItems: 'center' }} id="hero-grid">
 
-              {/* LEFT — Portrait + red block */}
-              <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'flex-end', minHeight: 520, borderRight: '1.5px solid #1e1e1e', overflow: 'hidden' }}>
+              {/* LEFT — Portrait + red block — sits above name */}
+              <div style={{ position: 'relative', zIndex: 3, display: 'flex', justifyContent: 'center', alignItems: 'flex-end', minHeight: 520, borderRight: '1.5px solid #1e1e1e', overflow: 'hidden' }}>
                 <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '52%', background: '#8b0000', zIndex: 0 }} />
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
@@ -265,9 +266,9 @@ export default function Home() {
                   <motion.div
                     initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, ease: [0.22,1,0.36,1] }}
+                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <Image src="/hero-portrait.png" alt="Muhammed Shawkath" width={440} height={520} priority
+                    <Image src="/hero-portrait_new.png" alt="Muhammed Shawkath" width={440} height={520} priority
                       style={{ width: '100%', height: 'auto', objectFit: 'contain' }} />
                   </motion.div>
                 </motion.div>
@@ -277,45 +278,53 @@ export default function Home() {
               </div>
 
               {/* RIGHT — Content */}
-              <div style={{ padding: '48px 52px 48px 48px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <div style={{ position: 'relative', zIndex: 1, padding: '52px 52px 140px 48px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
 
                 {/* Eyebrow */}
                 <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}
                   style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
                   <div style={{ width: 30, height: 2, background: '#8b0000' }} />
-                  <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#8b0000' }}>
+                  <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 15, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#8b0000' }}>
                     Full-Stack Developer
                   </span>
                 </motion.div>
 
-                {/* Heading */}
+                {/* NAME — the main hero heading */}
                 <motion.h1
-                  initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: [0.22,1,0.36,1] }}
-                  style={{ fontSize: 'clamp(3rem, 5.8vw, 5.6rem)', lineHeight: 1, color: '#f0ede8', marginBottom: 24, letterSpacing: '0.02em' }}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+                  style={{
+                    fontFamily: 'Bebas Neue, sans-serif',
+                    fontSize: 'clamp(2.6rem, 5.2vw, 5.8rem)',
+                    lineHeight: 0.9,
+                    letterSpacing: '0.03em',
+                    margin: '0 0 28px 0',
+                  }}
                 >
-                  Turning Vision<br />
-                  Into Reality<br />
-                  <span style={{ color: '#8b0000' }}>With Code.</span>
+                  <span style={{ color: '#f0ede8' }}>Muhammed{' '}</span>
+                  <span style={{ color: '#8b0000' }}>Shawkath</span>
+                  <br />
+                  <span style={{ color: '#f0ede8' }}>V I</span>
                 </motion.h1>
 
                 {/* Description */}
-                <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
-                  style={{ fontSize: 13, lineHeight: 1.9, color: '#666', maxWidth: 400, marginBottom: 36, fontFamily: 'Space Mono, monospace' }}>
-                  Dedicated to turning ideas into innovative web applications. React.js, Next.js, and modern web technologies — crafted with precision.
+                <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}
+                  style={{ fontSize: 13, lineHeight: 1.9, color: '#555', maxWidth: 400, marginBottom: 36, fontFamily: 'Space Mono, monospace' }}>
+                  Full Stack Developer and CS researcher building web applications, ML pipelines, and computer vision systems — from UI to algorithm.
                 </motion.p>
 
                 {/* CTAs */}
-                <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25 }}
+                <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
                   style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-                  <a href="#" className="btn-primary"><ExternalLink size={13} /> Resume</a>
+                  <a href="https://drive.google.com/file/d/1KHcQ9QnnfI0eWI7lc2_kb1qtTJd5zY3L/view" className="btn-primary" target="_blank" rel="noopener noreferrer"><ExternalLink size={13} /> Resume</a>
                   <Link href="/contact" className="btn-outline">Contact <ArrowRight size={13} /></Link>
                 </motion.div>
 
                 {/* Stats */}
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
-                  style={{ display: 'flex', gap: 32, marginTop: 48, flexWrap: 'wrap' }}>
-                  {[{ num: '3+', label: 'Years Exp.' }, { num: '20+', label: 'Projects' }, { num: '10+', label: 'Clients' }].map((s, i) => (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}
+                  style={{ display: 'flex', gap: 32, marginTop: 44, flexWrap: 'wrap' }}>
+                  {[/*{ num: '3+', label: 'Years Exp.' },*/{ num: '4+', label: 'Projects' }/*, { num: '10+', label: 'Clients' }*/].map((s, i) => (
                     <div key={i}>
                       <p style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 38, lineHeight: 1, color: '#f0ede8' }}>{s.num}</p>
                       <p style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#444', marginTop: 4 }}>{s.label}</p>
@@ -326,19 +335,16 @@ export default function Home() {
             </div>
           </section>
 
-
-
-
           <style>{`
             @media (max-width: 820px) {
               #hero-grid { grid-template-columns: 1fr !important; }
               #hero-grid > div:first-child { min-height: 300px !important; border-right: none !important; border-bottom: 1.5px solid #1e1e1e; }
             }
-            @media (max-width: 820px) {
-              .container[style*="grid"] { grid-template-columns: 1fr 1fr !important; }
-            }
           `}</style>
+
+
         </motion.main>
+
       )}
     </AnimatePresence>
   );

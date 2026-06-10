@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: [0.22,1,0.36,1] } }),
+  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] } }),
 };
 
 const slideIn = {
@@ -36,10 +36,10 @@ function AboutSection({ about }) {
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 3 }}>
               {[
-                { num: '3+',  label: 'Years Experience', red: true },
-                { num: '20+', label: 'Projects Shipped',  red: false },
-                { num: '10+', label: 'Happy Clients',     red: false },
-                { num: '∞',   label: 'Cups of Coffee',    red: true },
+                { num: '1+', label: 'Years Experience', red: true },
+                { num: '5+', label: 'Projects Built', red: false },
+                { num: '1', label: 'Research Paper', red: false },
+                { num: '∞', label: 'Cups of Coffee', red: true },
               ].map((s, i) => (
                 <motion.div key={i} whileHover={{ y: -4 }}
                   style={{ background: s.red ? '#8b0000' : '#0f0f0f', border: '1.5px solid #222', padding: '30px 22px', transition: 'transform 0.08s' }}>
@@ -116,7 +116,7 @@ export default function AboutPage() {
               <p style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#8b0000', textTransform: 'uppercase', letterSpacing: '0.14em', marginBottom: 8 }}>
                 ⬤ &nbsp;Page 01 / 04
               </p>
-              <h1 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(3rem, 8vw, 7rem)', lineHeight: 1, color: '#f0ede8', letterSpacing: '0.02em' }}>
+              <h1 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(2rem, 7vw, 6rem)', lineHeight: 1, color: '#f0ede8', letterSpacing: '0.02em' }}>
                 About
               </h1>
             </div>

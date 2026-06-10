@@ -2,6 +2,7 @@ import "./globals.css";
 import { DataProvider } from "@/context/DataContext";
 import DockNav from "@/components/DockNav";
 import Footer from "@/components/Footer";
+// import AdminPanel from "@/components/AdminPanel";  // disabled — re-enable when needed
 
 export const metadata = {
   title: "Shawkath — Full Stack Developer",
@@ -17,6 +18,7 @@ export default function RootLayout({ children }) {
           {children}
           <Footer />
           <DockNav />
+          {/* <AdminPanel /> */}
         </DataProvider>
       </body>
     </html>

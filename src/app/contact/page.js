@@ -6,10 +6,11 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import toast, { Toaster } from 'react-hot-toast';
 import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, ArrowRight } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.09, ease: [0.22,1,0.36,1] } }),
+  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.5, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] } }),
 };
 
 export default function ContactPage() {
@@ -21,15 +22,31 @@ export default function ContactPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-    await new Promise(r => setTimeout(r, 850));
-    toast.success("Message sent! I'll reply soon.", {
-      style: { background: '#0f0f0f', color: '#f0ede8', border: '1.5px solid #8b0000', borderRadius: 0, fontFamily: 'Space Mono, monospace', fontSize: 12 },
-      iconTheme: { primary: '#8b0000', secondary: '#fff' },
-    });
-    setForm({ name: '', email: '', message: '' });
-    setSending(false);
-  };
 
+    try {
+      await emailjs.send(
+        'service_9mfg068',
+        'template_prmyshl',
+        {
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
+        },
+        'hBv8mrSMxPh5PoUD3'
+      );
+      toast.success("Message sent! I'll reply soon.", {
+        style: { background: '#0f0f0f', color: '#f0ede8', border: '1.5px solid #8b0000', borderRadius: 0, fontFamily: 'Space Mono, monospace', fontSize: 12 },
+        iconTheme: { primary: '#8b0000', secondary: '#fff' },
+      });
+      setForm({ name: '', email: '', message: '' });
+    } catch (error) {
+      toast.error('Failed to send. Please try again.', {
+        style: { background: '#0f0f0f', color: '#f0ede8', border: '1.5px solid #8b0000', borderRadius: 0, fontFamily: 'Space Mono, monospace', fontSize: 12 },
+      });
+    } finally {
+      setSending(false);
+    }
+  };
   return (
     <main className="page-contact page-noise page-enter" style={{ minHeight: '100vh' }}>
       <Toaster position="top-right" />
@@ -42,7 +59,7 @@ export default function ContactPage() {
               <p style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#8b0000', textTransform: 'uppercase', letterSpacing: '0.14em', marginBottom: 8 }}>
                 ⬤ &nbsp;Page 04 / 04
               </p>
-              <h1 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(3rem, 8vw, 7rem)', lineHeight: 1, color: '#f0ede8' }}>
+              <h1 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(2rem, 7vw, 6rem)', lineHeight: 1, color: '#f0ede8' }}>
                 Contact
               </h1>
             </div>
@@ -58,7 +75,7 @@ export default function ContactPage() {
         <div className="container" style={{ padding: '80px 40px 0' }}>
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} style={{ textAlign: 'center', marginBottom: 64 }}>
             <span className="section-label">// Let's Talk</span>
-            <h2 style={{ fontSize: 'clamp(3rem, 7vw, 6rem)', marginTop: 12, lineHeight: 1 }}>
+            <h2 style={{ fontSize: 'clamp(2rem, 6vw, 6rem)', marginTop: 12, lineHeight: 1 }}>
               Let's Build<br />
               <span style={{ color: '#8b0000' }}>Something.</span>
             </h2>
@@ -74,8 +91,8 @@ export default function ContactPage() {
                   Contact Info
                 </h3>
                 {[
-                  { Icon: Mail,   label: 'Email',    value: contact.email },
-                  { Icon: Phone,  label: 'Phone',    value: contact.phone },
+                  { Icon: Mail, label: 'Email', value: contact.email },
+                  { Icon: Phone, label: 'Phone', value: contact.phone },
                   { Icon: MapPin, label: 'Location', value: contact.location },
                 ].map(({ Icon, label, value }, i) => (
                   <div key={i} style={{ display: 'flex', gap: 14, marginBottom: 24, alignItems: 'flex-start' }}>
@@ -141,7 +158,7 @@ export default function ContactPage() {
       {/* Footer nav */}
       <div style={{ borderTop: '1.5px solid #1a1a1a', background: '#080808', padding: '18px 40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Link href="/blog" style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#aaa', textTransform: 'uppercase', letterSpacing: '0.08em' }}>← Articles</Link>
-        <Link href="/"    style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#c0000a', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Home →</Link>
+        <Link href="/" style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#c0000a', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Home →</Link>
       </div>
     </main>
   );

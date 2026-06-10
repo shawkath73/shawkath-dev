@@ -2,631 +2,325 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    Settings, Home, Briefcase, User, Mail, FileText,
-    Plus, Edit, Trash2, Save, X, Layout
-} from 'lucide-react';
+import { Settings, Home, Briefcase, User, Mail, FileText, Plus, Edit, Trash2, Save, X, Layout } from 'lucide-react';
 import { useData } from '@/context/DataContext';
-import toast, { Toaster } from 'react-hot-toast';
+
+const S = {
+  input: {
+    width: '100%', padding: '10px 14px',
+    background: '#111', border: '1px solid #2a2a2a',
+    color: '#f0ede8', fontFamily: 'Space Mono, monospace',
+    fontSize: 12, outline: 'none', borderRadius: 0,
+    boxSizing: 'border-box',
+  },
+  label: {
+    display: 'block', fontFamily: 'Space Mono, monospace',
+    fontSize: 10, fontWeight: 700, textTransform: 'uppercase',
+    letterSpacing: '0.1em', color: '#666', marginBottom: 6,
+  },
+  btn: {
+    width: '100%', padding: '12px',
+    background: '#8b0000', color: '#f0ede8',
+    border: 'none', fontFamily: 'Space Mono, monospace',
+    fontSize: 11, fontWeight: 700, textTransform: 'uppercase',
+    letterSpacing: '0.1em', cursor: 'pointer',
+    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+  },
+  field: { marginBottom: 16 },
+};
 
 export default function AdminPanel() {
-    const { data, updateData, addItem, updateItem, deleteItem } = useData();
-    const [isOpen, setIsOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState('hero');
-    const [editingItem, setEditingItem] = useState(null);
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [password, setPassword] = useState('');
+  const { data, updateData, addItem, updateItem, deleteItem } = useData();
+  const [isOpen, setIsOpen]     = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
+  const [editingItem, setEditingItem]     = useState(null);
+  const [isAuth, setIsAuth]     = useState(false);
+  const [password, setPassword] = useState('');
+  const [pwErr, setPwErr]       = useState(false);
 
-    const sections = [
-        { id: 'hero', name: 'Hero', icon: Home },
-        { id: 'services', name: 'Services', icon: Layout },
-        { id: 'experience', name: 'Experience', icon: Briefcase },
-        { id: 'about', name: 'About', icon: User },
-        { id: 'blog', name: 'Blog', icon: FileText },
-        { id: 'contact', name: 'Contact', icon: Mail },
-    ];
+  const sections = [
+    { id: 'hero',       name: 'Hero',       Icon: Home },
+    { id: 'services',   name: 'Services',   Icon: Layout },
+    { id: 'experience', name: 'Experience', Icon: Briefcase },
+    { id: 'about',      name: 'About',      Icon: User },
+    { id: 'blog',       name: 'Blog',       Icon: FileText },
+    { id: 'contact',    name: 'Contact',    Icon: Mail },
+  ];
 
-    const handleLogin = (e) => {
-        e.preventDefault();
-        if (password === 'admin123') {
-            setIsAuthenticated(true);
-            toast.success('Logged in successfully!');
-        } else {
-            toast.error('Incorrect password!');
-        }
-    };
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (password === 'admin123') { setIsAuth(true); setPwErr(false); }
+    else { setPwErr(true); }
+  };
 
-    const handleSaveHero = (formData) => {
-        updateData('hero', formData);
-        toast.success('Hero section updated!');
-    };
+  return (
+    <>
+      {/* Gear trigger */}
+      <motion.button
+        onClick={() => setIsOpen(v => !v)}
+        whileHover={{ scale: 1.08, rotate: 90 }}
+        whileTap={{ scale: 0.94 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+        style={{
+          position: 'fixed', top: 20, right: 24, zIndex: 9998,
+          width: 42, height: 42, borderRadius: '50%',
+          background: isOpen ? '#8b0000' : 'rgba(16,16,16,0.92)',
+          border: '1px solid rgba(139,0,0,0.6)',
+          color: '#f0ede8', display: 'flex', alignItems: 'center',
+          justifyContent: 'center', cursor: 'pointer',
+          boxShadow: '0 4px 20px rgba(0,0,0,0.6)',
+          backdropFilter: 'blur(12px)',
+        }}
+        aria-label="Admin panel"
+      >
+        <Settings size={18} />
+      </motion.button>
 
-    const handleSaveAbout = (formData) => {
-        updateData('about', formData);
-        toast.success('About section updated!');
-    };
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              key="backdrop"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setIsOpen(false)}
+              style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', zIndex: 9990 }}
+            />
 
-    const handleSaveContact = (formData) => {
-        updateData('contact', formData);
-        toast.success('Contact section updated!');
-    };
+            {/* Slide-in panel */}
+            <motion.div
+              key="panel"
+              initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+              style={{
+                position: 'fixed', top: 0, right: 0, bottom: 0,
+                width: 440, zIndex: 9995,
+                background: '#0d0d0d',
+                borderLeft: '1px solid rgba(139,0,0,0.45)',
+                overflowY: 'auto', display: 'flex', flexDirection: 'column',
+              }}
+            >
+              {/* Header */}
+              <div style={{ padding: '24px 28px', borderBottom: '1px solid #1a1a1a',
+                            display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div>
+                  <p style={{ fontFamily: 'Space Mono', fontSize: 10, color: '#8b0000',
+                               textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 4 }}>
+                    System Access
+                  </p>
+                  <h2 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 28,
+                                color: '#f0ede8', letterSpacing: '0.05em' }}>
+                    Admin Panel
+                  </h2>
+                </div>
+                <button onClick={() => setIsOpen(false)}
+                  style={{ background: 'none', border: '1px solid #2a2a2a', color: '#666',
+                            cursor: 'pointer', padding: 8, display: 'flex' }}>
+                  <X size={16} />
+                </button>
+              </div>
 
-    const handleAddItem = (section, item) => {
-        addItem(section, item);
-        toast.success(`${section} item added!`);
-        setEditingItem(null);
-    };
+              {!isAuth ? (
+                /* ── LOGIN ── */
+                <div style={{ padding: 28, flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                  <div style={{ borderLeft: '3px solid #8b0000', paddingLeft: 16, marginBottom: 32 }}>
+                    <p style={{ fontFamily: 'Space Mono', fontSize: 11, color: '#666' }}>
+                      Enter your admin password to continue.
+                    </p>
+                  </div>
+                  <form onSubmit={handleLogin}>
+                    <div style={S.field}>
+                      <label style={S.label}>Password</label>
+                      <input
+                        type="password" value={password}
+                        onChange={e => { setPassword(e.target.value); setPwErr(false); }}
+                        placeholder="••••••••"
+                        style={{ ...S.input, borderColor: pwErr ? '#8b0000' : '#2a2a2a' }}
+                      />
+                      {pwErr && <p style={{ fontFamily:'Space Mono', fontSize:10, color:'#8b0000', marginTop:6 }}>
+                        Incorrect password
+                      </p>}
 
-    const handleUpdateItem = (section, id, item) => {
-        updateItem(section, id, item);
-        toast.success(`${section} item updated!`);
-        setEditingItem(null);
-    };
+                    </div>
+                    <button type="submit" style={S.btn}><Settings size={14} /> Authenticate</button>
+                  </form>
+                </div>
+              ) : (
+                /* ── CONTENT ── */
+                <div style={{ flex: 1 }}>
+                  {/* Section tabs */}
+                  <div style={{ display: 'flex', overflowX: 'auto', borderBottom: '1px solid #1a1a1a', padding: '0 16px' }}>
+                    {sections.map(({ id, name, Icon }) => (
+                      <button key={id} onClick={() => { setActiveSection(id); setEditingItem(null); }}
+                        style={{
+                          display: 'flex', alignItems: 'center', gap: 6,
+                          padding: '14px 16px', whiteSpace: 'nowrap',
+                          background: 'none', border: 'none', cursor: 'pointer',
+                          fontFamily: 'Space Mono, monospace', fontSize: 10, fontWeight: 700,
+                          textTransform: 'uppercase', letterSpacing: '0.08em',
+                          color: activeSection === id ? '#f0ede8' : '#444',
+                          borderBottom: activeSection === id ? '2px solid #8b0000' : '2px solid transparent',
+                          marginBottom: -1,
+                        }}
+                      >
+                        <Icon size={13} /> {name}
+                      </button>
+                    ))}
+                  </div>
 
-    const handleDeleteItem = (section, id) => {
-        if (confirm('Are you sure you want to delete this item?')) {
-            deleteItem(section, id);
-            toast.success(`${section} item deleted!`);
-        }
-    };
-
-    if (!isAuthenticated) {
-        return (
-            <>
-                <Toaster position="top-right" />
-                <motion.button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="fixed top-20 right-6 z-50 w-12 h-12 rounded-full bg-gradient-to-r from-orange-600 to-red-600 text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                >
-                    <Settings size={24} />
-                </motion.button>
-
-                <AnimatePresence>
-                    {isOpen && (
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
-                            onClick={() => setIsOpen(false)}
-                        >
-                            <motion.div
-                                initial={{ scale: 0.9, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.9, opacity: 0 }}
-                                onClick={(e) => e.stopPropagation()}
-                                className="glass rounded-2xl p-8 max-w-md w-full"
-                            >
-                                <h2 className="text-2xl font-bold mb-6 gradient-text">Admin Login</h2>
-                                <form onSubmit={handleLogin}>
-                                    <div className="mb-4">
-                                        <label className="block text-sm font-semibold mb-2 text-foreground">
-                                            Password
-                                        </label>
-                                        <input
-                                            type="password"
-                                            value={password}
-                                            onChange={(e) => setPassword(e.target.value)}
-                                            className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                                            placeholder="Enter admin password"
-                                        />
-                                        <p className="text-xs text-foreground/50 mt-2">Default: admin123</p>
-                                    </div>
-                                    <button
-                                        type="submit"
-                                        className="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold hover:shadow-lg transition-shadow"
-                                    >
-                                        Login
-                                    </button>
-                                </form>
-                            </motion.div>
-                        </motion.div>
+                  <div style={{ padding: 28 }}>
+                    {activeSection === 'hero'       && <HeroEditor       data={data.hero}    onSave={fd => { updateData('hero',    fd); }} />}
+                    {activeSection === 'about'      && <AboutEditor      data={data.about}   onSave={fd => { updateData('about',   fd); }} />}
+                    {activeSection === 'contact'    && <ContactEditor    data={data.contact} onSave={fd => { updateData('contact', fd); }} />}
+                    {['services','experience','blog'].includes(activeSection) && (
+                      <ListEditor
+                        items={data[activeSection]} section={activeSection}
+                        onAdd={(s,i)    => addItem(s,i)}
+                        onUpdate={(s,id,i) => updateItem(s,id,i)}
+                        onDelete={(s,id)   => deleteItem(s,id)}
+                        editingItem={editingItem} setEditingItem={setEditingItem}
+                      />
                     )}
-                </AnimatePresence>
-            </>
-        );
-    }
+                  </div>
 
-    return (
-        <>
-            <Toaster position="top-right" />
-            <motion.button
-                onClick={() => setIsOpen(!isOpen)}
-                className="fixed top-20 right-6 z-50 w-12 h-12 rounded-full bg-gradient-to-r from-orange-600 to-red-600 text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-            >
-                {isOpen ? <X size={24} /> : <Settings size={24} />}
-            </motion.button>
-
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, x: '100%' }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: '100%' }}
-                        className="fixed top-0 right-0 bottom-0 w-full md:w-[600px] glass z-40 overflow-y-auto"
-                    >
-                        <div className="p-6">
-                            <div className="flex items-center justify-between mb-8">
-                                <h2 className="text-3xl font-bold gradient-text">Admin Panel</h2>
-                                <button
-                                    onClick={() => setIsAuthenticated(false)}
-                                    className="px-4 py-2 bg-red-600 text-white rounded-lg text-sm hover:bg-red-700 transition-colors"
-                                >
-                                    Logout
-                                </button>
-                            </div>
-
-                            {/* Section Tabs */}
-                            <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
-                                {sections.map((section) => {
-                                    const Icon = section.icon;
-                                    return (
-                                        <button
-                                            key={section.id}
-                                            onClick={() => {
-                                                setActiveSection(section.id);
-                                                setEditingItem(null);
-                                            }}
-                                            className={`flex items-center gap-2 px-4 py-2 rounded-lg whitespace-nowrap transition-all ${activeSection === section.id
-                                                    ? 'bg-gradient-to-r from-primary to-secondary text-white'
-                                                    : 'bg-white/5 text-foreground hover:bg-white/10'
-                                                }`}
-                                        >
-                                            <Icon size={16} />
-                                            {section.name}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-
-                            {/* Content Area */}
-                            <div className="space-y-4">
-                                {activeSection === 'hero' && <HeroEditor data={data.hero} onSave={handleSaveHero} />}
-                                {activeSection === 'about' && <AboutEditor data={data.about} onSave={handleSaveAbout} />}
-                                {activeSection === 'contact' && <ContactEditor data={data.contact} onSave={handleSaveContact} />}
-                                {activeSection === 'services' && (
-                                    <ListEditor
-                                        items={data.services}
-                                        section="services"
-                                        onAdd={handleAddItem}
-                                        onUpdate={handleUpdateItem}
-                                        onDelete={handleDeleteItem}
-                                        editingItem={editingItem}
-                                        setEditingItem={setEditingItem}
-                                    />
-                                )}
-                                {activeSection === 'experience' && (
-                                    <ListEditor
-                                        items={data.experience}
-                                        section="experience"
-                                        onAdd={handleAddItem}
-                                        onUpdate={handleUpdateItem}
-                                        onDelete={handleDeleteItem}
-                                        editingItem={editingItem}
-                                        setEditingItem={setEditingItem}
-                                    />
-                                )}
-                                {activeSection === 'blog' && (
-                                    <ListEditor
-                                        items={data.blog}
-                                        section="blog"
-                                        onAdd={handleAddItem}
-                                        onUpdate={handleUpdateItem}
-                                        onDelete={handleDeleteItem}
-                                        editingItem={editingItem}
-                                        setEditingItem={setEditingItem}
-                                    />
-                                )}
-                            </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </>
-    );
+                  <div style={{ padding: '0 28px 28px' }}>
+                    <button onClick={() => { setIsAuth(false); setPassword(''); }}
+                      style={{ ...S.btn, background: 'transparent', border: '1px solid #2a2a2a', color: '#555', fontSize:10 }}>
+                      Logout
+                    </button>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
+  );
 }
 
-// Hero Editor Component
+/* ── Sub-editors ── */
+function Field({ label, children }) {
+  return (
+    <div style={S.field}>
+      <label style={S.label}>{label}</label>
+      {children}
+    </div>
+  );
+}
+
 function HeroEditor({ data, onSave }) {
-    const [formData, setFormData] = useState(data);
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        onSave(formData);
-    };
-
-    return (
-        <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">Title</label>
-                <input
-                    type="text"
-                    value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">Subtitle</label>
-                <input
-                    type="text"
-                    value={formData.subtitle}
-                    onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">Description</label>
-                <textarea
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    rows={3}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground resize-none"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">CTA Button Text</label>
-                <input
-                    type="text"
-                    value={formData.cta}
-                    onChange={(e) => setFormData({ ...formData, cta: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <button
-                type="submit"
-                className="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-shadow"
-            >
-                <Save size={20} />
-                Save Changes
-            </button>
-        </form>
-    );
+  const [fd, setFd] = useState(data);
+  return (
+    <form onSubmit={e => { e.preventDefault(); onSave(fd); }} style={{ display:'flex', flexDirection:'column', gap:0 }}>
+      <Field label="Name"><input style={S.input} value={fd.name||''} onChange={e=>setFd({...fd,name:e.target.value})} /></Field>
+      <Field label="Title"><input style={S.input} value={fd.title||''} onChange={e=>setFd({...fd,title:e.target.value})} /></Field>
+      <Field label="Subtitle"><input style={S.input} value={fd.subtitle||''} onChange={e=>setFd({...fd,subtitle:e.target.value})} /></Field>
+      <Field label="Description"><textarea style={{...S.input,resize:'vertical'}} rows={3} value={fd.description||''} onChange={e=>setFd({...fd,description:e.target.value})} /></Field>
+      <Field label="CTA Button"><input style={S.input} value={fd.cta||''} onChange={e=>setFd({...fd,cta:e.target.value})} /></Field>
+      <button type="submit" style={S.btn}><Save size={13}/> Save Hero</button>
+    </form>
+  );
 }
 
-// About Editor Component
 function AboutEditor({ data, onSave }) {
-    const [formData, setFormData] = useState(data);
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        onSave(formData);
-    };
-
-    const handleSkillsChange = (e) => {
-        const skills = e.target.value.split(',').map(s => s.trim());
-        setFormData({ ...formData, skills });
-    };
-
-    return (
-        <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">Title</label>
-                <input
-                    type="text"
-                    value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">Description</label>
-                <textarea
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    rows={4}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground resize-none"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">
-                    Skills (comma-separated)
-                </label>
-                <input
-                    type="text"
-                    value={formData.skills.join(', ')}
-                    onChange={handleSkillsChange}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <button
-                type="submit"
-                className="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-shadow"
-            >
-                <Save size={20} />
-                Save Changes
-            </button>
-        </form>
-    );
+  const [fd, setFd] = useState(data);
+  return (
+    <form onSubmit={e => { e.preventDefault(); onSave(fd); }}>
+      <Field label="Title"><input style={S.input} value={fd.title||''} onChange={e=>setFd({...fd,title:e.target.value})} /></Field>
+      <Field label="Description"><textarea style={{...S.input,resize:'vertical'}} rows={4} value={fd.description||''} onChange={e=>setFd({...fd,description:e.target.value})} /></Field>
+      <Field label="Skills (comma-separated)">
+        <input style={S.input} value={(fd.skills||[]).join(', ')} onChange={e=>setFd({...fd,skills:e.target.value.split(',').map(s=>s.trim())})} />
+      </Field>
+      <button type="submit" style={S.btn}><Save size={13}/> Save About</button>
+    </form>
+  );
 }
 
-// Contact Editor Component
 function ContactEditor({ data, onSave }) {
-    const [formData, setFormData] = useState(data);
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        onSave(formData);
-    };
-
-    return (
-        <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">Email</label>
-                <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">Phone</label>
-                <input
-                    type="text"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">Location</label>
-                <input
-                    type="text"
-                    value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">GitHub URL</label>
-                <input
-                    type="url"
-                    value={formData.social.github}
-                    onChange={(e) => setFormData({ ...formData, social: { ...formData.social, github: e.target.value } })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">LinkedIn URL</label>
-                <input
-                    type="url"
-                    value={formData.social.linkedin}
-                    onChange={(e) => setFormData({ ...formData, social: { ...formData.social, linkedin: e.target.value } })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <div>
-                <label className="block text-sm font-semibold mb-2 text-foreground">Twitter URL</label>
-                <input
-                    type="url"
-                    value={formData.social.twitter}
-                    onChange={(e) => setFormData({ ...formData, social: { ...formData.social, twitter: e.target.value } })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                />
-            </div>
-            <button
-                type="submit"
-                className="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-shadow"
-            >
-                <Save size={20} />
-                Save Changes
-            </button>
-        </form>
-    );
+  const [fd, setFd] = useState(data);
+  return (
+    <form onSubmit={e => { e.preventDefault(); onSave(fd); }}>
+      <Field label="Email"><input style={S.input} type="email" value={fd.email||''} onChange={e=>setFd({...fd,email:e.target.value})} /></Field>
+      <Field label="Phone"><input style={S.input} value={fd.phone||''} onChange={e=>setFd({...fd,phone:e.target.value})} /></Field>
+      <Field label="Location"><input style={S.input} value={fd.location||''} onChange={e=>setFd({...fd,location:e.target.value})} /></Field>
+      <Field label="GitHub"><input style={S.input} value={fd.social?.github||''} onChange={e=>setFd({...fd,social:{...fd.social,github:e.target.value}})} /></Field>
+      <Field label="LinkedIn"><input style={S.input} value={fd.social?.linkedin||''} onChange={e=>setFd({...fd,social:{...fd.social,linkedin:e.target.value}})} /></Field>
+      <Field label="Twitter"><input style={S.input} value={fd.social?.twitter||''} onChange={e=>setFd({...fd,social:{...fd.social,twitter:e.target.value}})} /></Field>
+      <button type="submit" style={S.btn}><Save size={13}/> Save Contact</button>
+    </form>
+  );
 }
 
-// List Editor Component (for Services, Experience, Blog)
 function ListEditor({ items, section, onAdd, onUpdate, onDelete, editingItem, setEditingItem }) {
-    const [formData, setFormData] = useState({});
+  const [fd, setFd] = useState({});
+  const isEditing = editingItem && editingItem.id;
 
-    const getEmptyItem = () => {
-        switch (section) {
-            case 'services':
-                return { title: '', description: '', icon: 'Code' };
-            case 'experience':
-                return { company: '', position: '', duration: '', description: '' };
-            case 'blog':
-                return { title: '', excerpt: '', date: new Date().toISOString().split('T')[0], category: '', image: '' };
-            default:
-                return {};
-        }
-    };
+  const fields = {
+    services:   [['title','Title'],['description','Description']],
+    experience: [['company','Company'],['position','Position'],['duration','Duration'],['description','Description']],
+    blog:       [['title','Title'],['excerpt','Excerpt'],['category','Category'],['date','Date']],
+  }[section] || [];
 
-    const handleEdit = (item) => {
-        setEditingItem(item);
-        setFormData(item);
-    };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (isEditing) onUpdate(section, editingItem.id, fd);
+    else onAdd(section, fd);
+    setFd({}); setEditingItem(null);
+  };
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (editingItem && editingItem.id) {
-            onUpdate(section, editingItem.id, formData);
-        } else {
-            onAdd(section, formData);
-        }
-        setFormData({});
-    };
-
-    const renderForm = () => {
-        switch (section) {
-            case 'services':
-                return (
-                    <>
-                        <input
-                            type="text"
-                            placeholder="Title"
-                            value={formData.title || ''}
-                            onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                            required
-                        />
-                        <textarea
-                            placeholder="Description"
-                            value={formData.description || ''}
-                            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground resize-none"
-                            rows={3}
-                            required
-                        />
-                        <select
-                            value={formData.icon || 'Code'}
-                            onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                        >
-                            <option value="Code">Code</option>
-                            <option value="Palette">Palette</option>
-                            <option value="Box">Box</option>
-                            <option value="Smartphone">Smartphone</option>
-                            <option value="Database">Database</option>
-                            <option value="Zap">Zap</option>
-                        </select>
-                    </>
-                );
-            case 'experience':
-                return (
-                    <>
-                        <input
-                            type="text"
-                            placeholder="Company"
-                            value={formData.company || ''}
-                            onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                            required
-                        />
-                        <input
-                            type="text"
-                            placeholder="Position"
-                            value={formData.position || ''}
-                            onChange={(e) => setFormData({ ...formData, position: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                            required
-                        />
-                        <input
-                            type="text"
-                            placeholder="Duration (e.g., 2020 - 2022)"
-                            value={formData.duration || ''}
-                            onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                            required
-                        />
-                        <textarea
-                            placeholder="Description"
-                            value={formData.description || ''}
-                            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground resize-none"
-                            rows={3}
-                            required
-                        />
-                    </>
-                );
-            case 'blog':
-                return (
-                    <>
-                        <input
-                            type="text"
-                            placeholder="Title"
-                            value={formData.title || ''}
-                            onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                            required
-                        />
-                        <textarea
-                            placeholder="Excerpt"
-                            value={formData.excerpt || ''}
-                            onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground resize-none"
-                            rows={3}
-                            required
-                        />
-                        <input
-                            type="date"
-                            value={formData.date || ''}
-                            onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                            required
-                        />
-                        <input
-                            type="text"
-                            placeholder="Category"
-                            value={formData.category || ''}
-                            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                            className="w-full px-4 py-2 rounded-lg bg-white/5 border border-white/10 focus:border-primary-500 focus:outline-none text-foreground"
-                            required
-                        />
-                    </>
-                );
-            default:
-                return null;
-        }
-    };
-
-    return (
-        <div className="space-y-4">
-            {/* Add/Edit Form */}
-            <div className="glass rounded-lg p-4">
-                <h3 className="text-lg font-semibold mb-4 text-foreground">
-                    {editingItem && editingItem.id ? 'Edit Item' : 'Add New Item'}
-                </h3>
-                <form onSubmit={handleSubmit} className="space-y-3">
-                    {renderForm()}
-                    <div className="flex gap-2">
-                        <button
-                            type="submit"
-                            className="flex-1 py-2 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-shadow"
-                        >
-                            <Save size={16} />
-                            {editingItem && editingItem.id ? 'Update' : 'Add'}
-                        </button>
-                        {editingItem && editingItem.id && (
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setEditingItem(null);
-                                    setFormData({});
-                                }}
-                                className="px-4 py-2 bg-white/5 text-foreground rounded-lg hover:bg-white/10 transition-colors"
-                            >
-                                Cancel
-                            </button>
-                        )}
-                    </div>
-                </form>
-            </div>
-
-            {/* Items List */}
-            <div className="space-y-2">
-                {items.map((item) => (
-                    <div key={item.id} className="glass rounded-lg p-4 flex items-start justify-between gap-4">
-                        <div className="flex-1">
-                            <h4 className="font-semibold text-foreground">
-                                {item.title || item.position || item.company}
-                            </h4>
-                            <p className="text-sm text-foreground/60 line-clamp-2">
-                                {item.description || item.excerpt}
-                            </p>
-                        </div>
-                        <div className="flex gap-2">
-                            <button
-                                onClick={() => handleEdit(item)}
-                                className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                            >
-                                <Edit size={16} />
-                            </button>
-                            <button
-                                onClick={() => onDelete(section, item.id)}
-                                className="p-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
-                            >
-                                <Trash2 size={16} />
-                            </button>
-                        </div>
-                    </div>
-                ))}
-            </div>
+  return (
+    <div>
+      <form onSubmit={handleSubmit} style={{ marginBottom: 24 }}>
+        <p style={{ ...S.label, color: '#8b0000', marginBottom: 16 }}>
+          {isEditing ? '— Editing item' : '+ Add new item'}
+        </p>
+        {fields.map(([key, lbl]) => (
+          <Field key={key} label={lbl}>
+            {key === 'description' || key === 'excerpt'
+              ? <textarea style={{...S.input,resize:'vertical'}} rows={3} value={fd[key]||''} onChange={e=>setFd({...fd,[key]:e.target.value})} />
+              : <input style={S.input} value={fd[key]||''} onChange={e=>setFd({...fd,[key]:e.target.value})} />
+            }
+          </Field>
+        ))}
+        <div style={{ display:'flex', gap:8 }}>
+          <button type="submit" style={{...S.btn, flex:1}}>
+            <Save size={13}/> {isEditing ? 'Update' : 'Add'}
+          </button>
+          {isEditing && (
+            <button type="button" onClick={()=>{setEditingItem(null);setFd({});}}
+              style={{...S.btn, flex:'0 0 44px', background:'#1a1a1a'}}>
+              <X size={13}/>
+            </button>
+          )}
         </div>
-    );
+      </form>
+
+      <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
+        {(items||[]).map(item => (
+          <div key={item.id} style={{ display:'flex', alignItems:'flex-start', gap:10,
+                                       padding:14, border:'1px solid #1a1a1a', background:'#111' }}>
+            <div style={{ flex:1 }}>
+              <p style={{ fontFamily:'Space Mono', fontSize:11, fontWeight:700, color:'#ccc', marginBottom:4 }}>
+                {item.title||item.position||item.company}
+              </p>
+              <p style={{ fontFamily:'Space Mono', fontSize:10, color:'#444', lineHeight:1.6 }}>
+                {(item.description||item.excerpt||'').slice(0,80)}{(item.description||item.excerpt||'').length>80?'…':''}
+              </p>
+            </div>
+            <div style={{ display:'flex', gap:6, flexShrink:0 }}>
+              <button onClick={()=>{setEditingItem(item);setFd(item);}}
+                style={{ background:'#1a1a1a', border:'1px solid #2a2a2a', color:'#aaa', padding:8, cursor:'pointer' }}>
+                <Edit size={13}/>
+              </button>
+              <button onClick={()=>{ if(confirm('Delete?')) onDelete(section,item.id); }}
+                style={{ background:'rgba(139,0,0,0.15)', border:'1px solid rgba(139,0,0,0.3)', color:'#8b0000', padding:8, cursor:'pointer' }}>
+                <Trash2 size={13}/>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }

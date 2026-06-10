@@ -23,9 +23,9 @@ export default function Footer() {
         {/* Socials + copyright */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           {[
-            { Icon: Github,   href: 'https://github.com',   label: 'GitHub' },
-            { Icon: Linkedin, href: 'https://linkedin.com',  label: 'LinkedIn' },
-            { Icon: Twitter,  href: 'https://twitter.com',   label: 'Twitter' },
+            { Icon: Github, href: 'https://github.com/shawkath73', label: 'GitHub' },
+            { Icon: Linkedin, href: 'https://www.linkedin.com/in/muhammed-shawkath-v-i-b246b6285', label: 'LinkedIn' },
+            { Icon: Twitter, href: 'https://x.com/TheMyst48853387', label: 'Twitter' },
           ].map(({ Icon, href, label }) => (
             <a key={label} href={href} target="_blank" rel="noreferrer"
               aria-label={label}
