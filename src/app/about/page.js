@@ -38,7 +38,7 @@ function AboutSection({ about }) {
               {[
                 { num: '1+', label: 'Years Experience', red: true },
                 { num: '5+', label: 'Projects Built', red: false },
-                { num: '1', label: 'Research Paper', red: false },
+                { num: '1', label: 'IEEE Paper Submitted', red: false },
                 { num: '∞', label: 'Cups of Coffee', red: true },
               ].map((s, i) => (
                 <motion.div key={i} whileHover={{ y: -4 }}
