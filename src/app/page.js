@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useData } from '@/context/DataContext';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ExternalLink, ArrowRight, Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { ExternalLink, ArrowRight, Github, Linkedin, Twitter, Mail, Code2, Brain, Layers } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 /* ── Hire Me Badge ── */
@@ -189,31 +189,7 @@ function Loader() {
   );
 }
 
-/* ── Custom Cursor ── */
-function Cursor() {
-  const dot = useRef(null);
-  const ring = useRef(null);
-  useEffect(() => {
-    const move = (e) => {
-      if (dot.current) { dot.current.style.left = e.clientX + 'px'; dot.current.style.top = e.clientY + 'px'; }
-      if (ring.current) { ring.current.style.left = e.clientX + 'px'; ring.current.style.top = e.clientY + 'px'; }
-    };
-    const grow = () => { if (ring.current) { ring.current.style.width = '52px'; ring.current.style.height = '52px'; } };
-    const shrink = () => { if (ring.current) { ring.current.style.width = '34px'; ring.current.style.height = '34px'; } };
-    window.addEventListener('mousemove', move);
-    document.querySelectorAll('a,button').forEach(el => {
-      el.addEventListener('mouseenter', grow);
-      el.addEventListener('mouseleave', shrink);
-    });
-    return () => window.removeEventListener('mousemove', move);
-  }, []);
-  return (
-    <>
-      <div id="cursor-dot" ref={dot} />
-      <div id="cursor-ring" ref={ring} />
-    </>
-  );
-}
+
 
 /* ══════════════════════════════════════
    HOME PAGE
@@ -234,13 +210,12 @@ export default function Home() {
       ) : (
         <motion.main
           key="home"
-          className="page-home page-noise page-enter"
+          className="page-home page-noise page-enter grid-bg"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
           style={{ minHeight: '100vh' }}
         >
-          <Cursor />
 
           {/* TICKER */}
           <div className="page-body" style={{ paddingBottom: 0 }}>
@@ -250,25 +225,25 @@ export default function Home() {
           {/* HERO */}
           <section
             id="home"
-            style={{ minHeight: '88vh', display: 'flex', alignItems: 'stretch', position: 'relative', overflow: 'hidden' }}
+            style={{ minHeight: '76vh', display: 'flex', alignItems: 'stretch', position: 'relative', overflow: 'hidden' }}
           >
 
-            <div className="grid-bg" style={{ display: 'grid', gridTemplateColumns: '50% 50%', width: '100%', alignItems: 'center' }} id="hero-grid">
+            <div className="grid-bg" style={{ display: 'grid', gridTemplateColumns: '50% 50%', width: '100%', alignItems: 'start' }} id="hero-grid">
 
-              {/* LEFT — Portrait + red block — sits above name */}
-              <div style={{ position: 'relative', zIndex: 3, display: 'flex', justifyContent: 'center', alignItems: 'flex-end', minHeight: 520, borderRight: '1.5px solid #1e1e1e', overflow: 'hidden' }}>
+              {/* LEFT — Portrait + red block */}
+              <div style={{ position: 'relative', zIndex: 3, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', paddingTop: 52, minHeight: 400, borderRight: '1.5px solid #1e1e1e', overflow: 'hidden' }}>
                 <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '52%', background: '#8b0000', zIndex: 0 }} />
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 440 }}
+                  style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 540 }}
                 >
                   <motion.div
                     initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <Image src="/hero-portrait_new.png" alt="Muhammed Shawkath" width={440} height={520} priority
+                    <Image src="/hero-portrait.jpeg" alt="Muhammed Shawkath" width={440} height={520} priority
                       style={{ width: '100%', height: 'auto', objectFit: 'contain' }} />
                   </motion.div>
                 </motion.div>
@@ -278,7 +253,7 @@ export default function Home() {
               </div>
 
               {/* RIGHT — Content */}
-              <div style={{ position: 'relative', zIndex: 1, padding: '52px 52px 140px 48px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
+              <div style={{ position: 'relative', zIndex: 1, padding: '28px 48px 72px 44px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
 
                 {/* Eyebrow */}
                 <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}
@@ -289,30 +264,61 @@ export default function Home() {
                   </span>
                 </motion.div>
 
-                {/* NAME — the main hero heading */}
-                <motion.h1
+                {/* TAGLINE HERO BLOCK */}
+                <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-                  style={{
-                    fontFamily: 'Bebas Neue, sans-serif',
-                    fontSize: 'clamp(2.6rem, 5.2vw, 5.8rem)',
-                    lineHeight: 0.9,
-                    letterSpacing: '0.03em',
-                    margin: '0 0 28px 0',
-                  }}
+                  style={{ marginBottom: 32 }}
                 >
-                  <span style={{ color: '#f0ede8' }}>Muhammed{' '}</span>
-                  <span style={{ color: '#8b0000' }}>Shawkath</span>
-                  <br />
-                  <span style={{ color: '#f0ede8' }}>V I</span>
-                </motion.h1>
+                  {/* Professional slogan quote */}
+                  <p style={{
+                    fontFamily: 'Space Mono, monospace',
+                    fontSize: 'clamp(0.7rem, 1.1vw, 0.82rem)',
+                    color: '#444',
+                    fontStyle: 'italic',
+                    letterSpacing: '0.04em',
+                    marginBottom: 28,
+                    borderLeft: '2px solid #8b0000',
+                    paddingLeft: 12,
+                    lineHeight: 1.7,
+                  }}>
+                    &ldquo;Turning complex problems into elegant, working software.&rdquo;
+                  </p>
 
-                {/* Description */}
-                <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}
-                  style={{ fontSize: 13, lineHeight: 1.9, color: '#555', maxWidth: 400, marginBottom: 36, fontFamily: 'Space Mono, monospace' }}>
-                  Full Stack Developer and CS researcher building web applications, ML pipelines, and computer vision systems — from UI to algorithm.
-                </motion.p>
+                  {/* Creative tagline — replaces the big name banner */}
+                  <h1 style={{
+                    fontFamily: 'Bebas Neue, sans-serif',
+                    fontSize: 'clamp(2.8rem, 5.5vw, 6rem)',
+                    lineHeight: 0.88,
+                    letterSpacing: '0.02em',
+                    margin: '0 0 0 0',
+                  }}>
+                    <span style={{ color: '#f0ede8' }}>Crafting</span>
+                    <br />
+                    <span style={{ color: '#8b0000' }}>Digital</span>
+                    <br />
+                    <span style={{ color: '#f0ede8' }}>Ideas.</span>
+                  </h1>
+                </motion.div>
+
+                {/* Description with inline salutation */}
+                <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}
+                  style={{ marginBottom: 36 }}>
+                  <p style={{
+                    fontFamily: 'Space Mono, monospace',
+                    fontSize: 11,
+                    color: '#8b0000',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.16em',
+                    marginBottom: 10,
+                  }}>
+                    Hi, I&apos;m Muhammed Shawkath V I
+                  </p>
+                  <p style={{ fontSize: 13, lineHeight: 1.9, color: '#555', maxWidth: 400, fontFamily: 'Space Mono, monospace' }}>
+                    Full Stack Developer and CS researcher building web applications, ML pipelines, and computer vision systems — from UI to algorithm.
+                  </p>
+                </motion.div>
 
                 {/* CTAs */}
                 <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
@@ -332,6 +338,177 @@ export default function Home() {
                   ))}
                 </motion.div>
               </div>
+            </div>
+          </section>
+
+          {/* ═══════════════════════════════════════
+               TECH STACK
+          ════════════════════════════════════════ */}
+          <section style={{ borderTop: '1.5px solid #1a1a1a', borderBottom: '1.5px solid #1a1a1a', padding: '72px 0' }}>
+            <div className="container">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, marginBottom: 48 }}
+              >
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+                    <div style={{ width: 30, height: 2, background: '#8b0000' }} />
+                    <span className="section-label">// Expertise</span>
+                  </div>
+                  <h2 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: '#f0ede8', lineHeight: 1 }}>What I Work With</h2>
+                </div>
+                <p style={{ fontFamily: 'Space Mono, monospace', fontSize: 11, color: '#444', maxWidth: 260, lineHeight: 1.8, textAlign: 'right' }}>
+                  Tools &amp; technologies I reach for to build, ship, and research.
+                </p>
+              </motion.div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 2 }}>
+                {[
+                  {
+                    num: '01', icon: <Code2 size={20} />, label: 'Frontend',
+                    color: '#c0392b',
+                    skills: [
+                      { name: 'React / Next.js', pct: 90 },
+                      { name: 'Tailwind CSS', pct: 85 },
+                      { name: 'Framer Motion', pct: 75 },
+                      { name: 'TypeScript', pct: 65 },
+                    ]
+                  },
+                  {
+                    num: '02', icon: <Layers size={20} />, label: 'Backend',
+                    color: '#8b0000',
+                    skills: [
+                      { name: 'Node.js / Express', pct: 70 },
+                      { name: 'Flask / FastAPI', pct: 78 },
+                      { name: 'REST APIs', pct: 88 },
+                      { name: 'MongoDB', pct: 70 },
+                    ]
+                  },
+                  {
+                    num: '03', icon: <Brain size={20} />, label: 'ML / AI',
+                    color: '#6b0000',
+                    skills: [
+                      { name: 'Python / NumPy', pct: 92 },
+                      { name: 'PyTorch / GCN', pct: 78 },
+                      { name: 'XGBoost / Sklearn', pct: 82 },
+                      { name: 'OpenCV', pct: 75 },
+                    ]
+                  },
+                ].map((col, ci) => (
+                  <motion.div
+                    key={ci}
+                    initial={{ opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.55, delay: ci * 0.1 }}
+                    style={{
+                      background: '#090909',
+                      border: '1.5px solid #1a1a1a',
+                      padding: '36px 32px',
+                      position: 'relative',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    {/* Giant faded number */}
+                    <span style={{
+                      position: 'absolute', top: 16, right: 20,
+                      fontFamily: 'Bebas Neue, sans-serif',
+                      fontSize: 96, lineHeight: 1,
+                      color: 'rgba(139,0,0,0.18)',
+                      userSelect: 'none', pointerEvents: 'none',
+                    }}>{col.num}</span>
+
+                    {/* Header */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
+                      <div style={{
+                        width: 40, height: 40,
+                        background: 'rgba(139,0,0,0.12)',
+                        border: '1.5px solid rgba(139,0,0,0.3)',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        color: '#8b0000',
+                        flexShrink: 0,
+                      }}>{col.icon}</div>
+                      <div>
+                        <p style={{ fontFamily: 'Space Mono, monospace', fontSize: 9, color: '#8b0000', textTransform: 'uppercase', letterSpacing: '0.18em', marginBottom: 2 }}>{col.num}</p>
+                        <p style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 22, color: '#f0ede8', letterSpacing: '0.06em', lineHeight: 1 }}>{col.label}</p>
+                      </div>
+                    </div>
+
+                    {/* Skill bars */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                      {col.skills.map((sk, si) => (
+                        <div key={si}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                            <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#888', letterSpacing: '0.06em' }}>{sk.name}</span>
+                            <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#8b0000', fontWeight: 700 }}>{sk.pct}%</span>
+                          </div>
+                          {/* Track */}
+                          <div style={{ height: 3, background: '#1a1a1a', position: 'relative', overflow: 'hidden' }}>
+                            <motion.div
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${sk.pct}%` }}
+                              viewport={{ once: true }}
+                              transition={{ duration: 0.9, delay: ci * 0.1 + si * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                              style={{
+                                position: 'absolute', top: 0, left: 0, height: '100%',
+                                background: `linear-gradient(90deg, #8b0000, #c0392b)`,
+                                boxShadow: '0 0 8px rgba(139,0,0,0.6)',
+                              }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ═══════════════════════════════════════
+               SOCIAL / CONNECT STRIP
+          ════════════════════════════════════════ */}
+          <section style={{ borderTop: '1.5px solid #1a1a1a', padding: '64px 0 72px' }}>
+            <div className="container">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 40 }}
+              >
+                <div>
+                  <span className="section-label" style={{ marginBottom: 14 }}>// Let&apos;s Connect</span>
+                  <h2 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', color: '#f0ede8', lineHeight: 1, marginBottom: 12 }}>Open to Opportunities</h2>
+                  <p style={{ fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#555', maxWidth: 360, lineHeight: 1.8 }}>
+                    Currently looking for internships &amp; full-time roles in web dev, ML engineering, or research.
+                  </p>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start' }}>
+                  {[
+                    { icon: <Github size={15} />, label: 'GitHub', href: 'https://github.com/shawkath73' },
+                    { icon: <Linkedin size={15} />, label: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammed-shawkath-v-i-b246b6285' },
+                    { icon: <Twitter size={15} />, label: 'Twitter / X', href: 'https://x.com/TheMyst48853387' },
+                    { icon: <Mail size={15} />, label: 'shawkathvimuhammed@gmail.com', href: 'mailto:shawkathvimuhammed@gmail.com' },
+                  ].map((s, i) => (
+                    <motion.a
+                      key={i}
+                      href={s.href}
+                      target="_blank" rel="noopener noreferrer"
+                      whileHover={{ x: 6 }}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: 'Space Mono, monospace', fontSize: 12, color: '#666', textTransform: 'none', letterSpacing: '0.04em', transition: 'color 0.08s' }}
+                      onMouseEnter={e => e.currentTarget.style.color = '#f0ede8'}
+                      onMouseLeave={e => e.currentTarget.style.color = '#666'}
+                    >
+                      <span style={{ color: '#8b0000' }}>{s.icon}</span> {s.label}
+                    </motion.a>
+                  ))}
+                </div>
+                <Link href="/contact" className="btn-primary">Get in Touch <ArrowRight size={13} /></Link>
+              </motion.div>
             </div>
           </section>
 
