@@ -1,176 +1,49 @@
-# 🎯 Portfolio Website - Quick Start Guide
+# 🎯 Shawkath Portfolio — Quick Start Guide
 
-## ✅ What Has Been Created
+## ✅ What You Have
 
-Your fully dynamic portfolio website is now ready! Here's what you have:
+A production-ready, multi-page personal portfolio for **Muhammed Shawkath V I** — Full Stack Developer from Kerala, India.
 
-### 🌟 Main Features
+### 🌟 Pages & Sections
 
-1. **Dynamic 3D Background** ✨
-   - Animated spheres with distortion effects
-   - Particle field with 1000+ particles
-   - Rotating 3D torus knot
-   - Auto-rotating camera view
+| Page | Route | Key Content |
+|------|-------|-------------|
+| Homepage | `/` | Loader, Ticker, Hero (portrait + tagline), Tech Stack, Connect Strip |
+| About | `/about` | Bio, Skills, Education, Experience timeline |
+| Projects | `/projects` | Filterable project cards with tech tags + GitHub/live links |
+| Articles | `/blog` | Blog post listing with category filter |
+| Blog Post | `/blog/[slug]` | Individual post with full content |
+| Contact | `/contact` | EmailJS contact form + social media links |
 
-2. **AI Sidekick Assistant** 🤖
-   - Purple/pink chat bubble in bottom-right corner
-   - Responds to keywords: "services", "contact", "about", "experience", "blog", "help"
-   - Quick navigation buttons
-   - Message history with timestamps
+### 🧭 Navigation
 
-3. **Dark/Light Theme Toggle** 🌓
-   - Toggle button in top-right navigation
-   - Smooth transitions between themes
-   - Persists across page refreshes
+- **DockNav** — Fixed pill dock at the bottom of every page (like macOS Dock)
+- **FloatingNavbar** — Fixed top bar with logo, nav links, "Hire Me" CTA, mobile menu, and scroll progress indicator
 
-4. **Admin Panel** 🛠️
-   - **Access**: Click the orange/red Settings button (top-right, below theme toggle)
-   - **Password**: `admin123`
-   - **Features**:
-     - Edit Hero section (title, subtitle, description, CTA)
-     - Add/Edit/Delete Services
-     - Add/Edit/Delete Experience entries
-     - Edit About section (bio, skills)
-     - Add/Edit/Delete Blog posts
-     - Edit Contact information and social links
+### 🎨 Design Language
 
-5. **Responsive Sections** 📱
-   - **Home**: Eye-catching hero with gradient text
-   - **Services**: 3 service cards (customizable)
-   - **Experience**: Timeline-style work history
-   - **About**: Personal info with animated skills
-   - **Blog**: Blog posts grid
-   - **Contact**: Contact form + social media links
+- **Brutalist dark** — `#080808` background, `#8b0000` dark red accents, `#f0ede8` off-white text
+- **Fonts** — Bebas Neue (display) + Space Mono (monospace/body)
+- **Animations** — Framer Motion throughout; Three.js animated background available via `DynamicBackground.js`
 
-## 🚀 How to Use
+---
 
-### Running the Website
+## 🚀 Running the Website
 
-The website is already running at: **http://localhost:3000**
-
-To stop and restart:
 ```bash
-# Stop: Press Ctrl+C in the terminal
-# Start: Run this command
+# Navigate to the project folder
+cd shawkath-dev
+
+# Install dependencies (only needed once)
+npm install
+
+# Start the development server
 npm run dev
 ```
 
-### Accessing the Admin Panel
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-1. **Open the website** at http://localhost:3000
-2. **Click the Settings icon** (orange/red gear button) in the top-right corner
-3. **Enter password**: `admin123`
-4. **You're in!** Now you can edit everything
-
-### Editing Content
-
-#### Hero Section
-1. Go to Admin Panel → Hero tab
-2. Edit:
-   - Title
-   - Subtitle
-   - Description
-   - CTA Button Text
-3. Click "Save Changes"
-
-#### Services
-1. Go to Admin Panel → Services tab
-2. **Add New**: Fill the form and click "Add"
-3. **Edit**: Click the blue edit button on any service
-4. **Delete**: Click the red trash button
-
-#### Experience
-1. Go to Admin Panel → Experience tab
-2. Add company, position, duration, description
-3. Edit or delete existing entries
-
-#### About Section
-1. Go to Admin Panel → About tab
-2. Edit title, description
-3. Update skills (comma-separated list)
-
-#### Blog Posts
-1. Go to Admin Panel → Blog tab
-2. Add title, excerpt, date, category
-3. Manage existing posts
-
-#### Contact Info
-1. Go to Admin Panel → Contact tab
-2. Update email, phone, location
-3. Update social media URLs
-
-### Using the AI Sidekick
-
-1. **Click the purple chat bubble** in the bottom-right corner
-2. **Type questions** like:
-   - "services" → Info about services
-   - "contact" → Navigate to contact section
-   - "about" → Info about the about section
-   - "help" → See all available commands
-3. **Use quick buttons** to navigate to sections
-
-### Changing Theme
-
-- **Click the sun/moon icon** in the top navigation
-- Theme preference is saved automatically
-
-## 🎨 Customization Guide
-
-### Changing Colors
-
-Edit `src/app/globals.css`:
-
-```css
-:root {
-  --primary: #6366f1;      /* Main purple */
-  --secondary: #ec4899;    /* Pink accent */
-  --accent: #8b5cf6;       /* Purple accent */
-}
-
-[data-theme="dark"] {
-  /* Dark theme colors */
-}
-```
-
-### Changing Admin Password
-
-Edit `src/components/AdminPanel.js` (around line 35):
-
-```javascript
-if (password === 'admin123') {  // Change 'admin123' to your password
-  setIsAuthenticated(true);
-```
-
-### Adding More Services/Experience/Blog Posts
-
-Use the Admin Panel! No code editing needed.
-
-### Modifying 3D Background
-
-Edit `src/components/DynamicBackground.js`:
-- Change sphere colors
-- Adjust animation speeds
-- Add/remove 3D objects
-
-## 📁 Project Structure
-
-```
-portfolio-website/
-├── src/
-│   ├── app/
-│   │   ├── layout.js          # Root layout
-│   │   ├── page.js            # Main page
-│   │   └── globals.css        # Styles
-│   ├── components/
-│   │   ├── sections/          # All page sections
-│   │   ├── Navigation.js      # Top nav
-│   │   ├── DynamicBackground.js # 3D background
-│   │   ├── AISidekick.js      # Chat assistant
-│   │   └── AdminPanel.js      # Admin panel
-│   └── context/
-│       ├── ThemeContext.js    # Theme state
-│       └── DataContext.js     # Content state
-```
+---
 
 ## 🔧 Common Tasks
 
@@ -182,68 +55,121 @@ npm start
 
 ### Deploy to Vercel
 ```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
+npx vercel
 ```
+Or connect the GitHub repo at [vercel.com](https://vercel.com) for automatic CI/CD.
 
-### Reset All Content
-Delete browser localStorage:
-1. Open browser DevTools (F12)
-2. Go to Application → Local Storage
-3. Delete `portfolioData` key
-4. Refresh page
-
-## 💡 Tips & Tricks
-
-1. **All changes persist** - Content is saved in browser localStorage
-2. **Export data** - Copy from localStorage to backup your content
-3. **Mobile responsive** - Works on all screen sizes
-4. **SEO ready** - Proper meta tags included
-5. **Fast loading** - Optimized with Next.js
-
-## 🐛 Troubleshooting
-
-### 3D Background Not Showing
-- It's subtle and in the background (opacity: 40%)
-- Try switching themes to see it better
-
-### Admin Panel Not Opening
-- Make sure you clicked the orange/red Settings button
-- Check browser console for errors (F12)
-
-### Content Not Saving
-- Check browser localStorage is enabled
-- Try a different browser
-
-### Build Errors
-```bash
-# Clear cache and reinstall
-rm -rf .next node_modules
+### Clear Cache (if errors occur)
+```powershell
+Remove-Item -Recurse -Force .next
 npm install
 npm run dev
 ```
 
-## 📞 Need Help?
+---
 
-- Check `README.md` for detailed documentation
-- Check `FOLDER_STRUCTURE.md` for code organization
-- All code is well-commented for easy understanding
+## ✏️ Customizing Content
 
-## 🎉 You're All Set!
+### Option A — Edit `DataContext.js` directly
+Open `src/context/DataContext.js` and modify the `initialData` object at the top.
 
-Your portfolio is ready to customize and deploy. Use the Admin Panel to make it yours!
+> **Note:** `localStorage` takes priority over `initialData`. To pick up changes, clear the `portfolioData` key in DevTools → Application → Local Storage, then refresh.
 
-**Current Status**: ✅ Running at http://localhost:3000
+### Option B — Admin Panel (in-browser)
+1. Uncomment `AdminPanel` in `src/app/layout.js`:
+   ```js
+   import AdminPanel from "@/components/AdminPanel";
+   // ...
+   <AdminPanel />
+   ```
+2. Open [http://localhost:3000](http://localhost:3000)
+3. Use the panel to edit all content via the UI
 
-**Next Steps**:
-1. ✏️ Customize content via Admin Panel
-2. 🎨 Adjust colors in globals.css
-3. 📸 Add your own images
-4. 🚀 Deploy to production
+### Resetting to Default Content
+1. Open browser DevTools (`F12`)
+2. Go to **Application → Local Storage → http://localhost:3000**
+3. Delete the `portfolioData` key
+4. Refresh the page
 
 ---
 
-**Enjoy your new portfolio!** 🚀
+## 🎨 Customization Guide
+
+### Changing Colors
+Edit CSS variables at the top of `src/app/globals.css`:
+```css
+:root {
+  --primary: #8b0000;    /* Dark red accent */
+  --bg: #080808;         /* Page background */
+  --text: #f0ede8;       /* Primary text */
+}
+```
+
+### Changing the Hero Portrait
+Replace `public/hero-portrait.jpeg` with your own image (keep the same filename or update the `src` prop in `page.js`).
+
+### Editing Navigation Links
+Both navigations share the same routes. Update the arrays in:
+- `src/components/DockNav.js` → `LINKS` array
+- `src/components/FloatingNavbar.js` → `links` array
+
+### Editing the Ticker Strip
+Find the `items` array inside the `Ticker` function in `src/app/page.js`:
+```js
+const items = ["Full-Stack Developer", "Open to Work", "Based in Kerala, India", ...];
+```
+
+### Customizing the 3D Background
+Edit `src/components/DynamicBackground.js` — change geometry, colors, or animation speeds.
+
+### Updating the Resume Link
+Find the `<a>` tag in `page.js` pointing to Google Drive and update the `href`:
+```js
+<a href="YOUR_RESUME_LINK" ...>Resume</a>
+```
+
+---
+
+## 📦 Project Structure (Quick View)
+
+```
+shawkath-dev/
+├── src/
+│   ├── app/
+│   │   ├── layout.js            ← Root layout (DataProvider, DockNav, Footer)
+│   │   ├── page.js              ← Homepage
+│   │   ├── globals.css          ← Global styles
+│   │   ├── about/page.js        ← /about
+│   │   ├── projects/page.js     ← /projects
+│   │   ├── blog/page.js         ← /blog
+│   │   ├── blog/[slug]/page.js  ← /blog/:slug
+│   │   └── contact/page.js      ← /contact
+│   ├── components/
+│   │   ├── DockNav.js           ← Bottom dock nav
+│   │   ├── FloatingNavbar.js    ← Top floating navbar
+│   │   ├── Footer.js            ← Site footer
+│   │   ├── DynamicBackground.js ← Three.js background
+│   │   └── AdminPanel.js        ← Admin content manager
+│   └── context/
+│       └── DataContext.js       ← All portfolio data + CRUD
+├── public/
+│   └── hero-portrait.jpeg
+└── package.json
+```
+
+---
+
+## 🐛 Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| Page shows stale content | Clear `portfolioData` from `localStorage` (DevTools → Application) |
+| 3D background not visible | `DynamicBackground` must be rendered manually in a page/layout |
+| Contact form not sending | Set your EmailJS `serviceId`, `templateId`, and `publicKey` in `contact/page.js` |
+| Build fails | Run `Remove-Item -Recurse -Force .next` then `npm run build` |
+| Module not found | Run `npm install` — a dependency may be missing |
+| Port 3000 in use | Run `npx next dev -p 3001` to use a different port |
+
+---
+
+**Enjoy your portfolio! 🚀 — Muhammed Shawkath V I**

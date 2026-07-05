@@ -1,70 +1,78 @@
-# 🚀 Dynamic Portfolio Website
+# 🚀 Shawkath — Full Stack Developer Portfolio
 
-A fully dynamic, modern portfolio website built with Next.js, React, Three.js, and Tailwind CSS. Features include an AI sidekick assistant, 3D animated backgrounds, dark/light theme toggle, and a complete admin panel for content management.
+A fully dynamic, modern portfolio website built with **Next.js 16**, **React 19**, **Three.js**, and **Tailwind CSS v4**. Features a brutalist dark aesthetic, multi-page routing, animated dock navigation, floating navbar, and a complete admin panel for content management.
 
 ## ✨ Features
 
 ### 🎨 Design & UI
-- **Glassmorphism Effects** - Modern, premium glass-style UI components
-- **Dark/Light Theme** - Seamless theme switching with smooth transitions
-- **3D Animated Background** - Interactive Three.js background with particles and 3D models
-- **Responsive Design** - Fully responsive across all devices
-- **Smooth Animations** - Framer Motion powered animations throughout
+- **Brutalist Dark Theme** — Deep `#080808` background, `#8b0000` (dark red) accents, `#f0ede8` off-white text
+- **Bebas Neue + Space Mono** typography — bold display and monospace pairing
+- **Glassmorphism Navbar** — Frosted-glass floating navigation with scroll-aware border
+- **Responsive Design** — Fully responsive across all devices
+- **Smooth Animations** — Framer Motion powered animations throughout
 
-### 🤖 AI Sidekick Assistant
-- Interactive chat interface to help users navigate the website
-- Predefined responses for common queries
-- Quick navigation buttons
-- Smooth animations and modern UI
+### 🧭 Navigation
+- **DockNav** — Fixed macOS-style dock at the bottom of every page (Home, About, Projects, Articles, Contact)
+- **FloatingNavbar** — Top floating navbar with active underline, hover pills, scroll progress bar, and mobile hamburger drawer
+- **Scroll Progress Bar** — Red `#8b0000` indicator tracking page scroll depth
+
+### 🏠 Homepage (`/`)
+- **Brutalist Loader** — Block-fill percentage progress screen on first visit
+- **Ticker Strip** — Scrolling marquee of roles and status messages
+- **Hero Section** — Split-grid layout: portrait photo (left) + tagline/CTA (right)
+- **Spinning Hire Me Badge** — Circular SVG text badge linked to `/contact`
+- **Tech Stack Section** — Skill bars for Frontend, Backend, and ML/AI
+- **Connect Strip** — Social links (GitHub, LinkedIn, Twitter, Email) and CTA
+
+### 📄 Pages
+| Route | Description |
+|-------|-------------|
+| `/` | Homepage with hero, tech stack, and connect sections |
+| `/about` | Full about page with bio, skills, education, and experience |
+| `/projects` | Projects grid with filtering, tech tags, and live/GitHub links |
+| `/blog` | Blog post listing with category filter |
+| `/blog/[slug]` | Dynamic individual blog post page |
+| `/contact` | Contact form (powered by EmailJS) + social links |
 
 ### 🛠️ Admin Panel
-- **Password Protected** - Secure admin access (default: admin123)
-- **Full CRUD Operations** - Create, Read, Update, Delete all content
-- **Manage All Sections**:
-  - Hero section (title, subtitle, description, CTA)
-  - Services (add/edit/delete services)
-  - Experience (manage work history)
-  - About (bio, skills)
-  - Blog posts (create/edit/delete posts)
-  - Contact information
-- **Real-time Updates** - Changes reflect immediately
-- **LocalStorage Persistence** - Data persists across sessions
-
-### 📱 Sections
-1. **Home/Hero** - Eye-catching hero section with gradient text
-2. **Services** - Showcase your services with icons and descriptions
-3. **Experience** - Timeline-style work experience display
-4. **About** - Personal information and skills
-5. **Blog** - Blog posts with categories and dates
-6. **Contact** - Contact form with social media links
+- **Password Protected** — Secure admin access
+- **Full CRUD Operations** — Manage all data stored in `DataContext`
+- **LocalStorage Persistence** — All content changes persist across sessions
 
 ## 🗂️ Project Structure
 
 ```
-portfolio-website/
+shawkath-dev/
 ├── src/
-│   ├── app/
-│   │   ├── layout.js          # Root layout with providers
-│   │   ├── page.js            # Main page component
-│   │   └── globals.css        # Global styles & theme variables
+│   ├── app/                        # Next.js App Router
+│   │   ├── layout.js               # Root layout — DataProvider, DockNav, Footer
+│   │   ├── page.js                 # Homepage (Loader, Ticker, Hero, Tech Stack, Connect)
+│   │   ├── globals.css             # Global styles, CSS variables, animations
+│   │   ├── about/
+│   │   │   └── page.js             # About page
+│   │   ├── projects/
+│   │   │   └── page.js             # Projects page
+│   │   ├── blog/
+│   │   │   ├── page.js             # Blog listing page
+│   │   │   └── [slug]/
+│   │   │       └── page.js         # Dynamic blog post page
+│   │   └── contact/
+│   │       └── page.js             # Contact page (EmailJS)
 │   ├── components/
-│   │   ├── sections/
-│   │   │   ├── Hero.js        # Hero section
-│   │   │   ├── Services.js    # Services section
-│   │   │   ├── Experience.js  # Experience section
-│   │   │   ├── About.js       # About section
-│   │   │   ├── Blog.js        # Blog section
-│   │   │   └── Contact.js     # Contact section
-│   │   ├── Navigation.js      # Navigation bar with theme toggle
-│   │   ├── DynamicBackground.js # 3D animated background
-│   │   ├── AISidekick.js      # AI chat assistant
-│   │   └── AdminPanel.js      # Admin panel for content management
+│   │   ├── DockNav.js              # Fixed bottom dock navigation
+│   │   ├── FloatingNavbar.js       # Top floating navbar with scroll bar
+│   │   ├── Footer.js               # Footer with logo, socials, copyright
+│   │   ├── DynamicBackground.js    # Three.js 3D animated background
+│   │   ├── AdminPanel.js           # Admin panel for content management
+│   │   └── Navigation.js           # (Legacy) basic nav — superseded by FloatingNavbar
 │   └── context/
-│       ├── ThemeContext.js    # Theme management context
-│       └── DataContext.js     # Data management context
+│       ├── DataContext.js          # All portfolio data + CRUD methods
+│       └── ThemeContext.js         # (Kept for reference) theme management
+├── public/
+│   └── hero-portrait.jpeg          # Hero section portrait
 ├── package.json
 ├── tailwind.config.js
-├── next.config.js
+├── next.config.mjs
 └── README.md
 ```
 
@@ -72,13 +80,13 @@ portfolio-website/
 
 ### Prerequisites
 - Node.js 18+ installed
-- npm or yarn package manager
+- npm package manager
 
 ### Installation
 
 1. **Navigate to the project directory:**
    ```bash
-   cd portfolio-website
+   cd shawkath-dev
    ```
 
 2. **Install dependencies:**
@@ -94,80 +102,43 @@ portfolio-website/
 4. **Open your browser:**
    Navigate to [http://localhost:3000](http://localhost:3000)
 
-## 🔐 Admin Access
-
-1. Click the **Settings** icon (orange/red button) in the top-right corner
-2. Enter the admin password: `admin123`
-3. You'll have access to the admin panel where you can:
-   - Edit all content sections
-   - Add/Edit/Delete services, experience, and blog posts
-   - Update contact information
-   - Modify hero section content
-
-**Note:** You can change the password in `src/components/AdminPanel.js` (line with `password === 'admin123'`)
-
-## 🎨 Customization
-
-### Theme Colors
-Edit theme colors in `src/app/globals.css`:
-```css
-:root {
-  --primary: #6366f1;
-  --secondary: #ec4899;
-  --accent: #8b5cf6;
-  /* ... more colors */
-}
-```
-
-### Default Content
-Modify initial data in `src/context/DataContext.js`:
-```javascript
-const initialData = {
-  hero: { ... },
-  services: [ ... ],
-  // ... more sections
-}
-```
-
-### 3D Background
-Customize the 3D background in `src/components/DynamicBackground.js`:
-- Change colors, sizes, and positions of 3D objects
-- Adjust animation speeds
-- Add/remove particles
-
 ## 📦 Technologies Used
 
-- **Next.js 15** - React framework
-- **React 19** - UI library
-- **Three.js** - 3D graphics
-- **@react-three/fiber** - React renderer for Three.js
-- **@react-three/drei** - Useful helpers for React Three Fiber
-- **Framer Motion** - Animation library
-- **Tailwind CSS** - Utility-first CSS framework
-- **Lucide React** - Icon library
-- **React Hot Toast** - Toast notifications
+| Package | Version | Purpose |
+|---------|---------|---------|
+| `next` | 16.0.8 | React framework (App Router) |
+| `react` / `react-dom` | 19.2.1 | UI library |
+| `three` | ^0.181.2 | 3D graphics engine |
+| `@react-three/fiber` | ^9.4.2 | React renderer for Three.js |
+| `@react-three/drei` | ^10.7.7 | Helpers for React Three Fiber |
+| `framer-motion` | ^12.23.25 | Animation library |
+| `tailwindcss` | ^4 | Utility-first CSS framework |
+| `lucide-react` | ^0.556.0 | Icon library |
+| `react-hot-toast` | ^2.6.0 | Toast notifications |
+| `@emailjs/browser` | ^4.4.1 | Contact form email delivery |
 
-## 🌟 Key Features Explained
+## 🎨 Design System
 
-### Dynamic Background
-The 3D background uses Three.js to render:
-- Animated spheres with distortion effects
-- Particle field with 1000+ particles
-- Rotating torus knot wireframe
-- Auto-rotating camera
+### Color Palette
+| Token | Value | Usage |
+|-------|-------|-------|
+| Background | `#080808` | Page background |
+| Surface | `#090909` / `#0a0a0a` | Cards, panels |
+| Border | `#1a1a1a` / `#1e1e1e` | Dividers, card borders |
+| Primary | `#8b0000` | Accent, buttons, highlights |
+| Primary Alt | `#c0392b` | Skill bar gradients |
+| Text Light | `#f0ede8` | Primary text |
+| Text Muted | `#555` / `#444` | Body copy |
 
-### AI Sidekick
-- Responds to keywords like "services", "contact", "about", etc.
-- Provides quick navigation to sections
-- Shows message history with timestamps
-- Smooth animations on open/close
+### Typography
+- **Display** — `Bebas Neue` (Google Fonts) — headings, large text
+- **Monospace** — `Space Mono` (Google Fonts) — labels, body, code
 
-### Admin Panel
-- Slide-in panel from the right
-- Tab-based navigation for different sections
-- Form validation
-- Instant updates with toast notifications
-- Responsive design for mobile editing
+## 🔐 Admin Access
+
+1. The `AdminPanel` component is **imported but commented out** in `layout.js` — uncomment to activate
+2. Manage all portfolio data via the context-based admin interface
+3. All changes persist via browser **LocalStorage** under the `portfolioData` key
 
 ## 🔧 Build for Production
 
@@ -176,18 +147,18 @@ npm run build
 npm start
 ```
 
+## 🚀 Deploy to Vercel
+
+```bash
+npx vercel
+```
+
+Or connect the GitHub repository to [vercel.com](https://vercel.com) for automatic deployments.
+
 ## 📝 License
 
 This project is open source and available under the MIT License.
 
-## 🤝 Contributing
-
-Feel free to fork this project and customize it for your own portfolio!
-
-## 📧 Support
-
-For issues or questions, please create an issue in the repository.
-
 ---
 
-**Built with ❤️ using Next.js and React**
+**Built with ❤️ by Muhammed Shawkath V I — Full Stack Developer | Kerala, India**
