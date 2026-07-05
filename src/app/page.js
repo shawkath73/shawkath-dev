@@ -344,8 +344,20 @@ export default function Home() {
           {/* ═══════════════════════════════════════
                TECH STACK
           ════════════════════════════════════════ */}
-          <section style={{ borderTop: '1.5px solid #1a1a1a', borderBottom: '1.5px solid #1a1a1a', padding: '72px 0' }}>
-            <div className="container">
+          <section className="grid-bg" style={{
+            borderTop: '1.5px solid #1a1a1a', borderBottom: '1.5px solid #1a1a1a', padding: '72px 0',
+            position: 'relative', overflow: 'hidden',
+          }}>
+            {/* Radial red glow behind grid */}
+            <div style={{
+              position: 'absolute', top: '50%', left: '50%',
+              transform: 'translate(-50%, -50%)',
+              width: '70%', height: '70%',
+              background: 'radial-gradient(ellipse at center, rgba(139,0,0,0.07) 0%, transparent 70%)',
+              pointerEvents: 'none',
+            }} />
+
+            <div className="container" style={{ position: 'relative', zIndex: 1 }}>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -404,14 +416,74 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.55, delay: ci * 0.1 }}
+                    whileHover="hovered"
                     style={{
                       background: '#090909',
                       border: '1.5px solid #1a1a1a',
                       padding: '36px 32px',
                       position: 'relative',
                       overflow: 'hidden',
+                      cursor: 'default',
+                      transition: 'border-color 0.22s, box-shadow 0.22s, transform 0.22s',
+                    }}
+                    onMouseEnter={e => {
+                      e.currentTarget.style.borderColor = 'rgba(139,0,0,0.6)';
+                      e.currentTarget.style.boxShadow = '0 8px 40px rgba(139,0,0,0.18), 0 2px 0 rgba(139,0,0,0.4)';
+                      e.currentTarget.style.transform = 'translateY(-6px)';
+                      const icon = e.currentTarget.querySelector('.tech-icon-box');
+                      if (icon) {
+                        icon.style.background = 'rgba(139,0,0,0.28)';
+                        icon.style.borderColor = 'rgba(139,0,0,0.7)';
+                        icon.style.boxShadow = '0 0 16px rgba(139,0,0,0.4)';
+                      }
+                    }}
+                    onMouseLeave={e => {
+                      e.currentTarget.style.borderColor = '#1a1a1a';
+                      e.currentTarget.style.boxShadow = 'none';
+                      e.currentTarget.style.transform = 'translateY(0)';
+                      const icon = e.currentTarget.querySelector('.tech-icon-box');
+                      if (icon) {
+                        icon.style.background = 'rgba(139,0,0,0.12)';
+                        icon.style.borderColor = 'rgba(139,0,0,0.3)';
+                        icon.style.boxShadow = 'none';
+                      }
                     }}
                   >
+                    {/* Animated red top accent bar */}
+                    <motion.div
+                      variants={{
+                        hovered: { scaleX: 1, opacity: 1, transition: { duration: 0.28, ease: [0.22,1,0.36,1] } },
+                        default: { scaleX: 0, opacity: 0 }
+                      }}
+                      initial={{ scaleX: 0, opacity: 0 }}
+                      style={{
+                        position: 'absolute', top: 0, left: 0, right: 0,
+                        height: 3,
+                        background: 'linear-gradient(90deg, #8b0000, #c0392b, #8b0000)',
+                        transformOrigin: 'left',
+                        pointerEvents: 'none',
+                      }}
+                    />
+
+                    {/* Shimmer scan line */}
+                    <motion.div
+                      variants={{
+                        hovered: {
+                          x: ['-100%', '200%'],
+                          opacity: [0, 0.12, 0],
+                          transition: { duration: 0.7, ease: 'easeInOut', delay: 0.05 }
+                        },
+                        default: { x: '-100%', opacity: 0 }
+                      }}
+                      initial={{ x: '-100%', opacity: 0 }}
+                      style={{
+                        position: 'absolute', inset: 0,
+                        background: 'linear-gradient(105deg, transparent 40%, rgba(240,237,232,0.06) 50%, transparent 60%)',
+                        pointerEvents: 'none',
+                        zIndex: 2,
+                      }}
+                    />
+
                     {/* Giant faded number */}
                     <span style={{
                       position: 'absolute', top: 16, right: 20,
@@ -421,16 +493,36 @@ export default function Home() {
                       userSelect: 'none', pointerEvents: 'none',
                     }}>{col.num}</span>
 
+                    {/* Corner brackets */}
+                    <motion.span
+                      variants={{
+                        hovered: { borderColor: '#c0392b', opacity: 1, transition: { duration: 0.22 } },
+                        default: { borderColor: '#8b0000', opacity: 0.6 }
+                      }}
+                      style={{ position: 'absolute', top: 10, left: 10, width: 14, height: 14, borderTop: '2px solid #8b0000', borderLeft: '2px solid #8b0000', pointerEvents: 'none' }}
+                    />
+                    <motion.span
+                      variants={{
+                        hovered: { borderColor: '#c0392b', opacity: 1, transition: { duration: 0.22 } },
+                        default: { borderColor: '#8b0000', opacity: 0.6 }
+                      }}
+                      style={{ position: 'absolute', bottom: 10, right: 10, width: 14, height: 14, borderBottom: '2px solid #8b0000', borderRight: '2px solid #8b0000', pointerEvents: 'none' }}
+                    />
+
                     {/* Header */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
-                      <div style={{
-                        width: 40, height: 40,
-                        background: 'rgba(139,0,0,0.12)',
-                        border: '1.5px solid rgba(139,0,0,0.3)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        color: '#8b0000',
-                        flexShrink: 0,
-                      }}>{col.icon}</div>
+                      <div
+                        className="tech-icon-box"
+                        style={{
+                          width: 40, height: 40,
+                          background: 'rgba(139,0,0,0.12)',
+                          border: '1.5px solid rgba(139,0,0,0.3)',
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          color: '#8b0000',
+                          flexShrink: 0,
+                          transition: 'background 0.22s, box-shadow 0.22s, border-color 0.22s',
+                        }}
+                      >{col.icon}</div>
                       <div>
                         <p style={{ fontFamily: 'Space Mono, monospace', fontSize: 9, color: '#8b0000', textTransform: 'uppercase', letterSpacing: '0.18em', marginBottom: 2 }}>{col.num}</p>
                         <p style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 22, color: '#f0ede8', letterSpacing: '0.06em', lineHeight: 1 }}>{col.label}</p>
@@ -440,10 +532,28 @@ export default function Home() {
                     {/* Skill bars */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                       {col.skills.map((sk, si) => (
-                        <div key={si}>
+                        <motion.div
+                          key={si}
+                          variants={{
+                            hovered: { x: 0, opacity: 1, transition: { duration: 0.3, delay: si * 0.055, ease: [0.22, 1, 0.36, 1] } },
+                            default: { x: 0, opacity: 1 }
+                          }}
+                        >
                           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                            <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#888', letterSpacing: '0.06em' }}>{sk.name}</span>
-                            <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, color: '#8b0000', fontWeight: 700 }}>{sk.pct}%</span>
+                            <motion.span
+                              variants={{
+                                hovered: { color: '#bbb', transition: { duration: 0.2, delay: si * 0.055 } },
+                                default: { color: '#888' }
+                              }}
+                              style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, letterSpacing: '0.06em' }}
+                            >{sk.name}</motion.span>
+                            <motion.span
+                              variants={{
+                                hovered: { color: '#c0392b', transition: { duration: 0.2, delay: si * 0.055 } },
+                                default: { color: '#8b0000' }
+                              }}
+                              style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, fontWeight: 700 }}
+                            >{sk.pct}%</motion.span>
                           </div>
                           {/* Track */}
                           <div style={{ height: 3, background: '#1a1a1a', position: 'relative', overflow: 'hidden' }}>
@@ -458,8 +568,25 @@ export default function Home() {
                                 boxShadow: '0 0 8px rgba(139,0,0,0.6)',
                               }}
                             />
+                            {/* Bar shimmer on hover */}
+                            <motion.div
+                              variants={{
+                                hovered: {
+                                  x: ['-100%', `${sk.pct + 20}%`],
+                                  opacity: [0, 0.6, 0],
+                                  transition: { duration: 0.55, delay: 0.1 + si * 0.07, ease: 'easeInOut' }
+                                },
+                                default: { x: '-100%', opacity: 0 }
+                              }}
+                              initial={{ x: '-100%', opacity: 0 }}
+                              style={{
+                                position: 'absolute', top: 0, left: 0, height: '100%', width: '30%',
+                                background: 'linear-gradient(90deg, transparent, rgba(255,100,100,0.5), transparent)',
+                                pointerEvents: 'none',
+                              }}
+                            />
                           </div>
-                        </div>
+                        </motion.div>
                       ))}
                     </div>
                   </motion.div>
