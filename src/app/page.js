@@ -232,19 +232,81 @@ export default function Home() {
 
               {/* LEFT — Portrait + red block */}
               <div style={{ position: 'relative', zIndex: 3, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', paddingTop: 52, minHeight: 400, borderRight: '1.5px solid #1e1e1e', overflow: 'hidden' }}>
-                <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '52%', background: '#8b0000', zIndex: 0 }} />
+                <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '28%', background: '#8b0000', zIndex: 0 }} />
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 540 }}
+                  style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 620 }}
                 >
+                  {/* === GLOW LAYERS behind image === */}
+
+                  {/* Outer soft halo — pulsing */}
+                  <motion.div
+                    animate={{ opacity: [0.35, 0.6, 0.35], scale: [1, 1.06, 1] }}
+                    transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
+                    style={{
+                      position: 'absolute',
+                      bottom: '8%', left: '50%',
+                      transform: 'translateX(-50%)',
+                      width: '85%', height: '70%',
+                      borderRadius: '50%',
+                      background: 'radial-gradient(ellipse at 50% 80%, rgba(139,0,0,0.55) 0%, rgba(180,0,0,0.18) 45%, transparent 72%)',
+                      filter: 'blur(28px)',
+                      pointerEvents: 'none',
+                      zIndex: 0,
+                    }}
+                  />
+
+                  {/* Inner sharp core bloom */}
+                  <div style={{
+                    position: 'absolute',
+                    bottom: '12%', left: '50%',
+                    transform: 'translateX(-50%)',
+                    width: '55%', height: '50%',
+                    borderRadius: '50%',
+                    background: 'radial-gradient(ellipse at 50% 90%, rgba(192,57,43,0.7) 0%, rgba(139,0,0,0.3) 40%, transparent 70%)',
+                    filter: 'blur(14px)',
+                    pointerEvents: 'none',
+                    zIndex: 0,
+                  }} />
+
+                  {/* Rim light — thin bright edge ring */}
+                  <motion.div
+                    animate={{ opacity: [0.18, 0.38, 0.18] }}
+                    transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+                    style={{
+                      position: 'absolute',
+                      bottom: '6%', left: '50%',
+                      transform: 'translateX(-50%)',
+                      width: '70%', height: '30%',
+                      borderRadius: '50%',
+                      background: 'transparent',
+                      boxShadow: '0 0 60px 12px rgba(192,57,43,0.4)',
+                      pointerEvents: 'none',
+                      zIndex: 0,
+                    }}
+                  />
+
+                  {/* === IMAGE === */}
                   <motion.div
                     initial={{ opacity: 0, scale: 0.94 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                    style={{ position: 'relative', zIndex: 1 }}
                   >
-                    <Image src="/hero-portrait.jpeg" alt="Muhammed Shawkath" width={440} height={520} priority
-                      style={{ width: '100%', height: 'auto', objectFit: 'contain' }} />
+                    {/* Glowing background aura behind the portrait */}
+                    <div style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background: 'radial-gradient(ellipse at 50% 60%, rgba(160,0,0,0.45) 0%, rgba(100,0,0,0.18) 45%, transparent 72%)',
+                      filter: 'blur(22px)',
+                      transform: 'scale(1.12)',
+                      borderRadius: '50%',
+                      zIndex: 0,
+                      pointerEvents: 'none',
+                    }} />
+                    <Image src="/hero-portrait.png" alt="Muhammed Shawkath" width={620} height={826} priority
+                      style={{ width: '100%', height: 'auto', objectFit: 'contain', position: 'relative', zIndex: 1 }} />
                   </motion.div>
                 </motion.div>
                 <div style={{ position: 'absolute', bottom: 20, left: 20, zIndex: 10 }}>
@@ -377,218 +439,178 @@ export default function Home() {
                 </p>
               </motion.div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 2 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
                 {[
                   {
                     num: '01', icon: <Code2 size={20} />, label: 'Frontend',
-                    color: '#c0392b',
-                    skills: [
-                      { name: 'React / Next.js', pct: 90 },
-                      { name: 'Tailwind CSS', pct: 85 },
-                      { name: 'Framer Motion', pct: 75 },
-                      { name: 'TypeScript', pct: 65 },
-                    ]
+                    accent: 'rgba(192,57,43,1)',
+                    glow: 'rgba(192,57,43,0.22)',
+                    skills: ['React / Next.js', 'Tailwind CSS', 'Framer Motion', 'TypeScript', 'HTML & CSS'],
                   },
                   {
                     num: '02', icon: <Layers size={20} />, label: 'Backend',
-                    color: '#8b0000',
-                    skills: [
-                      { name: 'Node.js / Express', pct: 70 },
-                      { name: 'Flask / FastAPI', pct: 78 },
-                      { name: 'REST APIs', pct: 88 },
-                      { name: 'MongoDB', pct: 70 },
-                    ]
+                    accent: 'rgba(139,0,0,1)',
+                    glow: 'rgba(139,0,0,0.22)',
+                    skills: ['Node.js / Express', 'Flask / FastAPI', 'REST APIs', 'MongoDB', 'PostgreSQL'],
                   },
                   {
                     num: '03', icon: <Brain size={20} />, label: 'ML / AI',
-                    color: '#6b0000',
-                    skills: [
-                      { name: 'Python / NumPy', pct: 92 },
-                      { name: 'PyTorch / GCN', pct: 78 },
-                      { name: 'XGBoost / Sklearn', pct: 82 },
-                      { name: 'OpenCV', pct: 75 },
-                    ]
+                    accent: 'rgba(160,20,20,1)',
+                    glow: 'rgba(160,20,20,0.22)',
+                    skills: ['Python / NumPy', 'PyTorch / GCN', 'XGBoost / Sklearn', 'OpenCV', 'LangChain'],
                   },
                 ].map((col, ci) => (
                   <motion.div
                     key={ci}
-                    initial={{ opacity: 0, y: 28 }}
+                    initial={{ opacity: 0, y: 36 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.55, delay: ci * 0.1 }}
+                    transition={{ duration: 0.6, delay: ci * 0.13, ease: [0.22, 1, 0.36, 1] }}
                     whileHover="hovered"
                     style={{
-                      background: '#090909',
-                      border: '1.5px solid #1a1a1a',
-                      padding: '36px 32px',
+                      background: 'rgba(10,5,5,0.95)',
+                      border: '1px solid rgba(255,255,255,0.05)',
+                      borderRadius: 16,
                       position: 'relative',
                       overflow: 'hidden',
                       cursor: 'default',
-                      transition: 'border-color 0.22s, box-shadow 0.22s, transform 0.22s',
+                      display: 'flex',
+                      flexDirection: 'row',
+                      minHeight: 220,
+                      transition: 'border-color 0.3s, box-shadow 0.3s',
                     }}
                     onMouseEnter={e => {
-                      e.currentTarget.style.borderColor = 'rgba(139,0,0,0.6)';
-                      e.currentTarget.style.boxShadow = '0 8px 40px rgba(139,0,0,0.18), 0 2px 0 rgba(139,0,0,0.4)';
-                      e.currentTarget.style.transform = 'translateY(-6px)';
-                      const icon = e.currentTarget.querySelector('.tech-icon-box');
-                      if (icon) {
-                        icon.style.background = 'rgba(139,0,0,0.28)';
-                        icon.style.borderColor = 'rgba(139,0,0,0.7)';
-                        icon.style.boxShadow = '0 0 16px rgba(139,0,0,0.4)';
-                      }
+                      e.currentTarget.style.borderColor = `rgba(192,57,43,0.35)`;
+                      e.currentTarget.style.boxShadow = `0 0 0 1px rgba(192,57,43,0.1) inset, 0 24px 64px ${col.glow}`;
                     }}
                     onMouseLeave={e => {
-                      e.currentTarget.style.borderColor = '#1a1a1a';
+                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.05)';
                       e.currentTarget.style.boxShadow = 'none';
-                      e.currentTarget.style.transform = 'translateY(0)';
-                      const icon = e.currentTarget.querySelector('.tech-icon-box');
-                      if (icon) {
-                        icon.style.background = 'rgba(139,0,0,0.12)';
-                        icon.style.borderColor = 'rgba(139,0,0,0.3)';
-                        icon.style.boxShadow = 'none';
-                      }
                     }}
                   >
-                    {/* Animated red top accent bar */}
-                    <motion.div
-                      variants={{
-                        hovered: { scaleX: 1, opacity: 1, transition: { duration: 0.28, ease: [0.22,1,0.36,1] } },
-                        default: { scaleX: 0, opacity: 0 }
-                      }}
-                      initial={{ scaleX: 0, opacity: 0 }}
-                      style={{
-                        position: 'absolute', top: 0, left: 0, right: 0,
-                        height: 3,
-                        background: 'linear-gradient(90deg, #8b0000, #c0392b, #8b0000)',
-                        transformOrigin: 'left',
-                        pointerEvents: 'none',
-                      }}
-                    />
+                    {/* LEFT ACCENT STRIPE */}
+                    <div style={{
+                      width: 64,
+                      flexShrink: 0,
+                      background: `linear-gradient(180deg, rgba(192,57,43,0.2) 0%, rgba(80,0,0,0.06) 100%)`,
+                      borderRight: `1px solid rgba(192,57,43,0.14)`,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 16,
+                      padding: '24px 0',
+                    }}>
+                      {/* Vertical category label */}
+                      <span style={{
+                        fontFamily: 'Space Mono, monospace',
+                        fontSize: 8,
+                        color: 'rgba(192,57,43,0.55)',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.22em',
+                        writingMode: 'vertical-rl',
+                        transform: 'rotate(180deg)',
+                        userSelect: 'none',
+                      }}>{col.label}</span>
 
-                    {/* Shimmer scan line */}
-                    <motion.div
-                      variants={{
-                        hovered: {
-                          x: ['-100%', '200%'],
-                          opacity: [0, 0.12, 0],
-                          transition: { duration: 0.7, ease: 'easeInOut', delay: 0.05 }
-                        },
-                        default: { x: '-100%', opacity: 0 }
-                      }}
-                      initial={{ x: '-100%', opacity: 0 }}
-                      style={{
-                        position: 'absolute', inset: 0,
-                        background: 'linear-gradient(105deg, transparent 40%, rgba(240,237,232,0.06) 50%, transparent 60%)',
-                        pointerEvents: 'none',
-                        zIndex: 2,
-                      }}
-                    />
-
-                    {/* Giant faded number */}
-                    <span style={{
-                      position: 'absolute', top: 16, right: 20,
-                      fontFamily: 'Bebas Neue, sans-serif',
-                      fontSize: 96, lineHeight: 1,
-                      color: 'rgba(139,0,0,0.18)',
-                      userSelect: 'none', pointerEvents: 'none',
-                    }}>{col.num}</span>
-
-                    {/* Corner brackets */}
-                    <motion.span
-                      variants={{
-                        hovered: { borderColor: '#c0392b', opacity: 1, transition: { duration: 0.22 } },
-                        default: { borderColor: '#8b0000', opacity: 0.6 }
-                      }}
-                      style={{ position: 'absolute', top: 10, left: 10, width: 14, height: 14, borderTop: '2px solid #8b0000', borderLeft: '2px solid #8b0000', pointerEvents: 'none' }}
-                    />
-                    <motion.span
-                      variants={{
-                        hovered: { borderColor: '#c0392b', opacity: 1, transition: { duration: 0.22 } },
-                        default: { borderColor: '#8b0000', opacity: 0.6 }
-                      }}
-                      style={{ position: 'absolute', bottom: 10, right: 10, width: 14, height: 14, borderBottom: '2px solid #8b0000', borderRight: '2px solid #8b0000', pointerEvents: 'none' }}
-                    />
-
-                    {/* Header */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
-                      <div
-                        className="tech-icon-box"
-                        style={{
-                          width: 40, height: 40,
-                          background: 'rgba(139,0,0,0.12)',
-                          border: '1.5px solid rgba(139,0,0,0.3)',
-                          display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          color: '#8b0000',
-                          flexShrink: 0,
-                          transition: 'background 0.22s, box-shadow 0.22s, border-color 0.22s',
+                      {/* Icon circle */}
+                      <motion.div
+                        variants={{
+                          hovered: { scale: 1.15, background: 'rgba(192,57,43,0.28)', transition: { duration: 0.28 } },
+                          default: { scale: 1, background: 'rgba(192,57,43,0.1)' }
                         }}
-                      >{col.icon}</div>
-                      <div>
-                        <p style={{ fontFamily: 'Space Mono, monospace', fontSize: 9, color: '#8b0000', textTransform: 'uppercase', letterSpacing: '0.18em', marginBottom: 2 }}>{col.num}</p>
-                        <p style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 22, color: '#f0ede8', letterSpacing: '0.06em', lineHeight: 1 }}>{col.label}</p>
+                        style={{
+                          width: 38, height: 38,
+                          borderRadius: '50%',
+                          background: 'rgba(192,57,43,0.1)',
+                          border: '1px solid rgba(192,57,43,0.22)',
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          color: 'rgba(192,57,43,0.85)',
+                          flexShrink: 0,
+                        }}
+                      >{col.icon}</motion.div>
+                    </div>
+
+                    {/* MAIN CONTENT AREA */}
+                    <div style={{ flex: 1, padding: '26px 26px 24px 22px', position: 'relative', overflow: 'hidden' }}>
+
+                      {/* Index + title */}
+                      <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 18 }}>
+                        <span style={{
+                          fontFamily: 'Space Mono, monospace', fontSize: 9,
+                          color: 'rgba(192,57,43,0.6)', letterSpacing: '0.18em',
+                        }}>{col.num}</span>
+                        <h3 style={{
+                          fontFamily: 'Bebas Neue, sans-serif',
+                          fontSize: 26, color: '#f0ede8',
+                          letterSpacing: '0.1em', lineHeight: 1, margin: 0,
+                        }}>{col.label}</h3>
+                      </div>
+
+                      {/* Thin animated accent rule */}
+                      <motion.div
+                        variants={{
+                          hovered: { scaleX: 1, opacity: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
+                          default: { scaleX: 0.2, opacity: 0.2 }
+                        }}
+                        style={{
+                          height: 1,
+                          background: `linear-gradient(90deg, rgba(192,57,43,0.8), transparent)`,
+                          marginBottom: 16,
+                          transformOrigin: 'left',
+                        }}
+                      />
+
+                      {/* Editorial skill list */}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                        {col.skills.map((sk, si) => (
+                          <motion.div
+                            key={si}
+                            initial={{ opacity: 0, x: -12 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.32, delay: ci * 0.1 + si * 0.055, ease: [0.22, 1, 0.36, 1] }}
+                            style={{ display: 'flex', alignItems: 'center', gap: 10 }}
+                          >
+                            <motion.span
+                              variants={{
+                                hovered: { backgroundColor: 'rgba(192,57,43,0.9)', scale: 1.4, transition: { duration: 0.2, delay: si * 0.04 } },
+                                default: { backgroundColor: 'rgba(192,57,43,0.3)', scale: 1 }
+                              }}
+                              style={{
+                                width: 5, height: 5, borderRadius: '50%',
+                                display: 'inline-block', flexShrink: 0,
+                              }}
+                            />
+                            <motion.span
+                              variants={{
+                                hovered: { color: '#ccc8c2', transition: { duration: 0.2, delay: si * 0.04 } },
+                                default: { color: '#5a5a5a' }
+                              }}
+                              style={{
+                                fontFamily: 'Space Mono, monospace',
+                                fontSize: 10.5, letterSpacing: '0.04em',
+                              }}
+                            >{sk}</motion.span>
+                          </motion.div>
+                        ))}
                       </div>
                     </div>
 
-                    {/* Skill bars */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                      {col.skills.map((sk, si) => (
-                        <motion.div
-                          key={si}
-                          variants={{
-                            hovered: { x: 0, opacity: 1, transition: { duration: 0.3, delay: si * 0.055, ease: [0.22, 1, 0.36, 1] } },
-                            default: { x: 0, opacity: 1 }
-                          }}
-                        >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                            <motion.span
-                              variants={{
-                                hovered: { color: '#bbb', transition: { duration: 0.2, delay: si * 0.055 } },
-                                default: { color: '#888' }
-                              }}
-                              style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, letterSpacing: '0.06em' }}
-                            >{sk.name}</motion.span>
-                            <motion.span
-                              variants={{
-                                hovered: { color: '#c0392b', transition: { duration: 0.2, delay: si * 0.055 } },
-                                default: { color: '#8b0000' }
-                              }}
-                              style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, fontWeight: 700 }}
-                            >{sk.pct}%</motion.span>
-                          </div>
-                          {/* Track */}
-                          <div style={{ height: 3, background: '#1a1a1a', position: 'relative', overflow: 'hidden' }}>
-                            <motion.div
-                              initial={{ width: 0 }}
-                              whileInView={{ width: `${sk.pct}%` }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 0.9, delay: ci * 0.1 + si * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                              style={{
-                                position: 'absolute', top: 0, left: 0, height: '100%',
-                                background: `linear-gradient(90deg, #8b0000, #c0392b)`,
-                                boxShadow: '0 0 8px rgba(139,0,0,0.6)',
-                              }}
-                            />
-                            {/* Bar shimmer on hover */}
-                            <motion.div
-                              variants={{
-                                hovered: {
-                                  x: ['-100%', `${sk.pct + 20}%`],
-                                  opacity: [0, 0.6, 0],
-                                  transition: { duration: 0.55, delay: 0.1 + si * 0.07, ease: 'easeInOut' }
-                                },
-                                default: { x: '-100%', opacity: 0 }
-                              }}
-                              initial={{ x: '-100%', opacity: 0 }}
-                              style={{
-                                position: 'absolute', top: 0, left: 0, height: '100%', width: '30%',
-                                background: 'linear-gradient(90deg, transparent, rgba(255,100,100,0.5), transparent)',
-                                pointerEvents: 'none',
-                              }}
-                            />
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
+                    {/* Bottom glow bar — expands from center on hover */}
+                    <motion.div
+                      variants={{
+                        hovered: { scaleX: 1, opacity: 1, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } },
+                        default: { scaleX: 0, opacity: 0 }
+                      }}
+                      style={{
+                        position: 'absolute', bottom: 0, left: 0, right: 0,
+                        height: 2,
+                        background: `linear-gradient(90deg, transparent, rgba(192,57,43,0.85), transparent)`,
+                        transformOrigin: 'center',
+                        pointerEvents: 'none',
+                      }}
+                    />
                   </motion.div>
                 ))}
               </div>
