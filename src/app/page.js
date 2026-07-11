@@ -231,7 +231,7 @@ export default function Home() {
             <div className="grid-bg" style={{ display: 'grid', gridTemplateColumns: '50% 50%', width: '100%', alignItems: 'start' }} id="hero-grid">
 
               {/* LEFT — Portrait + red block */}
-              <div style={{ position: 'relative', zIndex: 3, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', paddingTop: 52, minHeight: 400, borderRight: '1.5px solid #1e1e1e', overflow: 'hidden' }}>
+              <div style={{ position: 'relative', zIndex: 3, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', paddingTop: 52, minHeight: 400, overflow: 'hidden' }}>
                 <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '28%', background: '#8b0000', zIndex: 0 }} />
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
@@ -363,10 +363,16 @@ export default function Home() {
                     <span style={{ color: '#f0ede8' }}>Ideas.</span>
                   </h1>
                 </motion.div>
+                {/* CTAs */}
+                <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25 }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 28 }}>
+                  <a href="https://drive.google.com/file/d/1TMjvUhX1jIlLcNh-AcdO0hGTe98gVwXi/view" className="btn-primary" target="_blank" rel="noopener noreferrer"><ExternalLink size={13} /> Resume</a>
+                  <Link href="/contact" className="btn-outline">Contact <ArrowRight size={13} /></Link>
+                </motion.div>
 
                 {/* Description with inline salutation */}
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}
-                  style={{ marginBottom: 36 }}>
+                  style={{ marginBottom: 24 }}>
                   <p style={{
                     fontFamily: 'Space Mono, monospace',
                     fontSize: 11,
@@ -382,12 +388,6 @@ export default function Home() {
                   </p>
                 </motion.div>
 
-                {/* CTAs */}
-                <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
-                  style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-                  <a href="https://drive.google.com/file/d/1TMjvUhX1jIlLcNh-AcdO0hGTe98gVwXi/view" className="btn-primary" target="_blank" rel="noopener noreferrer"><ExternalLink size={13} /> Resume</a>
-                  <Link href="/contact" className="btn-outline">Contact <ArrowRight size={13} /></Link>
-                </motion.div>
 
                 {/* Stats */}
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}
