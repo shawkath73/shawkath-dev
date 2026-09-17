@@ -101,7 +101,7 @@ const initialData = {
             id: 2,
             company: "IIIT Kottyam",
             position: "Research Intern",
-            duration: "May 2026 – Present",
+            duration: "May 2026 – August 2026",
             description: "Contributed to breast cancer subtype classification research using the HyperCLSA framework. Gained exposure to Hypergraph Neural Networks, contrastive learning, and multi-head attention mechanisms for multi-omics data integration."
         }
     ],
