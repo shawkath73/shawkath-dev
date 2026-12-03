@@ -36,10 +36,10 @@ function AboutSection({ about }) {
           <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} custom={1}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 3 }}>
               {[
-                { num: '1+', label: 'Years Experience', red: true },
-                { num: '5+', label: 'Projects Built', red: false },
-                { num: '1', label: 'IEEE Paper Submitted', red: false },
-                { num: '∞', label: 'Cups of Coffee', red: true },
+                { num: '1+', label: 'Years Building', red: true },
+                { num: '5+', label: 'Projects Completed', red: false },
+                { num: '2', label: 'Internship Experiences', red: false },
+                { num: '∞', label: 'Ideas to Build', red: true }
               ].map((s, i) => (
                 <motion.div key={i} whileHover={{ y: -4 }}
                   style={{ background: s.red ? '#8b0000' : '#0f0f0f', border: '1.5px solid #222', padding: '30px 22px', transition: 'transform 0.08s' }}>

@@ -38,7 +38,6 @@ about: {
             "tech": [
             "Python",
             "FastAPI",
-            "Gemini API",
             "pgvector",
             "boto3"
             ],
