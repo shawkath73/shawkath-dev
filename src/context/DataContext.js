@@ -7,86 +7,100 @@ const DataContext = createContext();
 // Initial default data
 const initialData = {
     hero: {
-        name: "Shawkath",
-        title: "Welcome to My Portfolio",
-        subtitle: "Full Stack Developer & Creative Designer",
-        description: "I create beautiful, functional, and user-friendly digital experiences.",
-        cta: "Get In Touch"
-    },
-    about: {
-        title: "About Me",
-        description: "I'm a passionate developer with expertise in modern web technologies. I love creating innovative solutions that make a difference.",
-        skills: ["React", "Next.js", "Node.js", "Three.js", "Tailwind CSS", "MongoDB"],
-        image: "/about-image.jpg"
-    },
+    name: "Shawkath",
+    title: "Building Intelligent Digital Solutions",
+    subtitle: "Full-Stack Developer | AI & Machine Learning",
+    description: "I build full-stack applications and AI-powered systems, combining modern web technologies, intelligent agents, and machine learning to solve real-world problems.",
+    cta: "Let's Connect"
+},
+
+about: {
+    title: "About Me",
+    description: "I'm a Computer Science and Engineering student passionate about full-stack development and applied AI. I enjoy turning ideas into working systems, from intelligent agents and automated workflows to machine learning and computer vision applications. My work focuses on building practical, scalable solutions that combine software engineering with intelligent technologies.",
+    skills: [
+        "Python",
+        "React",
+        "TypeScript",
+        "Next.js",
+        "FastAPI",
+        "Gemini API",
+        "OpenCV",
+        "PostgreSQL",
+        "Docker"
+    ],
+    image: "/about-image.jpg"
+},
     projects: [
         {
             "id": 1,
-            "title": "Fog-Sight: Image Dehazing Study",
-            "description": "A computer vision research project implementing and comparing multiple image dehazing algorithms (DCP, CAP, CLAHE, Retinex). Evaluates algorithms based on fog reduction, contrast gain, and processing time to improve outdoor scene visibility.",
+            "title": "INCIDENTPILOT: CLOUD REMEDIATION AGENT",
+            "description": "An AI-powered cloud remediation agent that diagnoses misconfigurations in a simulated AWS environment using Gemini and pgvector-based runbook retrieval. Proposes allowlisted fixes, requires human approval, and verifies remediation through post-fix rescanning.",
             "tech": [
-                "Python",
-                "OpenCV",
-                "NumPy",
-                "Pandas"
+            "Python",
+            "FastAPI",
+            "Gemini API",
+            "pgvector",
+            "boto3"
             ],
-            "github": "https://github.com/shawkath73/fog-dehaze_algorithms",
-            "live": "",
+            "github": "https://github.com/shawkath73/IncidentPilot",
+            "live": "https://incidentpilot-gl0j.onrender.com/",
             "featured": true,
-            "category": "Computer Vision"
+            "category": "AI AGENTS / CLOUD"
         },
         {
             "id": 2,
-            "title": "CleanSky Monitor",
-            "description": "A predictive air quality platform combining real-time OpenWeatherMap API data with an XGBoost machine learning model (R² of 0.9295) to forecast 48-hour AQI trends. Features a Flask REST API and an interactive Next.js dashboard with pollutant breakdowns.",
+            "title": "SELF-IMPROVING CODE AGENT",
+            "description": "A full-stack AI coding agent that generates Python solutions, validates them through automated Pytest execution, classifies execution failures, and performs bounded retries using structured feedback. Stores successful execution trajectories for memory-assisted code generation.",
             "tech": [
-                "Next.js",
-                "Flask",
-                "XGBoost",
-                "Python"
+            "Python",
+            "FastAPI",
+            "React",
+            "Gemini API",
+            "Pytest"
             ],
-            "github": "https://github.com/shawkath73/cleansky-monitor",
-            "live": "https://cleansky-monitor.vercel.app",
+            "github": "https://github.com/shawkath73/Self-Improving-Coding-Agent",
+            "live": "https://self-improving-coding-agent.vercel.app/",
             "featured": true,
-            "category": "Full-Stack / ML"
+            "category": "FULL-STACK / AI AGENTS"
         },
         {
             "id": 3,
-            "title": "Breast Cancer GCN Subtyping",
-            "description": "A PyTorch Geometric implementation applying Graph Convolutional Networks (GCN) to classify breast cancer into 5 PAM50 molecular subtypes. Compares a single-omics baseline against an advanced multi-omics fusion pipeline integrating mRNA, miRNA, and DNA methylation data.",
+            "title": "FOGPILOT: ADAPTIVE DEHAZING MONITOR",
+            "description": "An adaptive multi-agent computer vision system for real-time image and video dehazing. Uses Sensor, Planner, Worker, and Critic agents to select among DCP, CAP, CLAHE, and Retinex algorithms, with quality evaluation, adaptive escalation, and live performance monitoring.",
             "tech": [
-                "Python",
-                "PyTorch Geometric",
-                "PyTorch",
-                "Scikit-learn"
+            "Python",
+            "FastAPI",
+            "React",
+            "OpenCV",
+            "WebSocket"
             ],
-            "github": "https://github.com/shawkath73/GCN-implementation",
-            "live": "",
+            "github": "https://github.com/shawkath73/FogPilot",
+            "live": "https://fog-pilot.vercel.app/",
             "featured": false,
-            "category": "Deep Learning"
+            "category": "COMPUTER VISION / AI AGENTS"
         }
     ],
     services: [
         {
             id: 1,
-            title: "Web Development",
-            description: "Building responsive and performant web applications using modern frameworks and best practices.",
+            title: "Full-Stack Web Development",
+            description: "Building responsive full-stack applications with modern frontend frameworks, backend APIs, and database integration.",
             icon: "Code",
-            tags: ["React", "Next.js", "Node.js"]
+            tags: ["React", "Next.js", "FastAPI"]
         },
         {
             id: 2,
-            title: "UI/UX Design",
-            description: "Creating beautiful, intuitive user interfaces with thoughtful user experience and pixel-perfect detail.",
-            icon: "Palette",
-            tags: ["Figma", "CSS", "Framer"]
+            title: "AI Agent Development",
+            description: "Developing intelligent AI agents with tool calling, RAG pipelines, execution feedback loops, and automated task orchestration.",
+            icon: "Bot",
+            tags: ["Python", "Gemini API", "RAG", "FastAPI"]
         },
         {
             id: 3,
-            title: "ML / AI Integration",
-            description: "Integrating machine learning models and data pipelines into production applications.",
-            icon: "Zap",
-            tags: ["Python", "Scikit-learn", "Pandas"]
+            title: "Machine Learning & Computer Vision",
+            description: "Building machine learning solutions and computer vision systems for predictive analytics, image processing, and intelligent automation.",
+            icon: "BrainCircuit",
+            tags: ["Python", "OpenCV", "NumPy", "Scikit-learn"]
         }
     ],
     experience: [
