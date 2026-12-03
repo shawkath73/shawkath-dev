@@ -322,7 +322,7 @@ export default function Home() {
                   style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
                   <div style={{ width: 30, height: 2, background: '#8b0000' }} />
                   <span style={{ fontFamily: 'Space Mono, monospace', fontSize: 15, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: '#8b0000' }}>
-                    Full-Stack Developer
+                    FULL-STACK & AI DEVELOPER
                   </span>
                 </motion.div>
 
@@ -356,11 +356,11 @@ export default function Home() {
                     letterSpacing: '0.02em',
                     margin: '0 0 0 0',
                   }}>
-                    <span style={{ color: '#f0ede8' }}>Crafting</span>
+                    <span style={{ color: '#f0ede8' }}>Engineering</span>
                     <br />
                     <span style={{ color: '#8b0000' }}>Digital</span>
                     <br />
-                    <span style={{ color: '#f0ede8' }}>Ideas.</span>
+                    <span style={{ color: '#f0ede8' }}>Solutions.</span>
                   </h1>
                 </motion.div>
                 {/* CTAs */}
@@ -384,7 +384,7 @@ export default function Home() {
                     Hi, I&apos;m Muhammed Shawkath V I
                   </p>
                   <p style={{ fontSize: 13, lineHeight: 1.9, color: '#555', maxWidth: 400, fontFamily: 'Space Mono, monospace' }}>
-                    Full Stack Developer and CS researcher building web applications, ML pipelines, and computer vision systems — from UI to algorithm.
+                    Computer Science researcher and developer building full-stack applications, intelligent AI agents, and machine learning systems—from research concepts to real-world solutions.
                   </p>
                 </motion.div>
 
@@ -392,7 +392,7 @@ export default function Home() {
                 {/* Stats */}
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}
                   style={{ display: 'flex', gap: 32, marginTop: 44, flexWrap: 'wrap' }}>
-                  {[/*{ num: '3+', label: 'Years Exp.' },*/{ num: '4+', label: 'Projects' }/*, { num: '10+', label: 'Clients' }*/].map((s, i) => (
+                  {[/*{ num: '3+', label: 'Years Exp.' },*/{ num: '5+', label: 'Projects' }/*, { num: '10+', label: 'Clients' }*/].map((s, i) => (
                     <div key={i}>
                       <p style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 38, lineHeight: 1, color: '#f0ede8' }}>{s.num}</p>
                       <p style={{ fontFamily: 'Space Mono, monospace', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#444', marginTop: 4 }}>{s.label}</p>
