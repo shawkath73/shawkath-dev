@@ -33,7 +33,7 @@ about: {
     projects: [
         {
             "id": 1,
-            "title": "INCIDENTPILOT: CLOUD REMEDIATION AGENT",
+            "title": "INCIDENTPILOT: CLOUD REMEDIATION",
             "description": "An AI-powered cloud remediation agent that diagnoses misconfigurations in a simulated AWS environment using Gemini and pgvector-based runbook retrieval. Proposes allowlisted fixes, requires human approval, and verifies remediation through post-fix rescanning.",
             "tech": [
             "Python",
@@ -64,7 +64,7 @@ about: {
         },
         {
             "id": 3,
-            "title": "FOGPILOT: ADAPTIVE DEHAZING MONITOR",
+            "title": "FOGPILOT: ADAPTIVE DEHAZING",
             "description": "An adaptive multi-agent computer vision system for real-time image and video dehazing. Uses Sensor, Planner, Worker, and Critic agents to select among DCP, CAP, CLAHE, and Retinex algorithms, with quality evaluation, adaptive escalation, and live performance monitoring.",
             "tech": [
             "Python",
