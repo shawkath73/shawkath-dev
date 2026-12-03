@@ -59,7 +59,8 @@ export default function ProjectsPage() {
           </motion.div>
 
           {/* Projects grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 3 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gridAutoRows: '1fr',
+  alignItems: 'stretch', gap: 3 }}>
             {projects.map((proj, i) => (
               <motion.div
                 key={proj.id}
@@ -69,6 +70,7 @@ export default function ProjectsPage() {
                   background: proj.featured ? '#0e0a0a' : '#0f0f0f',
                   border: `1.5px solid ${proj.featured ? '#2a1a1a' : '#1e1e1e'}`,
                   padding: '32px 28px',
+                  height: '100%',
                   position: 'relative', overflow: 'hidden',
                   display: 'flex', flexDirection: 'column', gap: 0,
                   transition: 'box-shadow 0.08s, border-color 0.08s',
@@ -98,7 +100,7 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Title */}
-                <h3 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 2rem)', color: '#f0ede8', marginBottom: 12, lineHeight: 1.1, letterSpacing: '0.03em' }}>
+                <h3 style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: 'clamp(1.4rem, 2.5vw, 2rem)', color: '#f0ede8', marginBottom: 12, minHeight: '2.2em', lineHeight: 1.1, letterSpacing: '0.03em' }}>
                   {proj.title}
                 </h3>
 
