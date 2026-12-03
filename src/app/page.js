@@ -23,7 +23,7 @@ function HireBadge() {
           <path id="hire-path" d="M 55 55 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
         </defs>
         <text fill="#f0ede8" fontSize="9.2" fontFamily="Space Mono, monospace" fontWeight="700" letterSpacing="2.4">
-          <textPath href="#hire-path">HIRE ME · DEVELOPER · DESIGNER · </textPath>
+          <textPath href="#hire-path">HIRE ME · DEVELOPER · AI BUILDER · </textPath>
         </text>
       </svg>
       <Link href="/contact" style={{
@@ -43,7 +43,12 @@ function HireBadge() {
 
 /* ── Ticker ── */
 function Ticker() {
-  const items = ["Full-Stack Developer", "Continuos Learner", "Open to Work", "Based in Kerala,India", "Building for the Web"];
+  const items = ["Full-Stack Developer",
+    "AI & Machine Learning",
+    "Building Intelligent Systems",
+    "Continuous Learner",
+    "Open to Opportunities",
+    "Based in Kerala, India"];
   const doubled = [...items, ...items];
   return (
     <div className="ticker-wrap">
@@ -144,7 +149,8 @@ function Loader() {
             color: '#3a3a3a', textTransform: 'uppercase',
             letterSpacing: '0.1em', marginBottom: 32,
           }}>
-            Full-Stack Developer
+            Full-stack & AI Developer
+
           </p>
         </motion.div>
 
@@ -445,19 +451,19 @@ export default function Home() {
                     num: '01', icon: <Code2 size={20} />, label: 'Frontend',
                     accent: 'rgba(192,57,43,1)',
                     glow: 'rgba(192,57,43,0.22)',
-                    skills: ['React / Next.js', 'Tailwind CSS', 'Framer Motion', 'TypeScript', 'HTML & CSS'],
+                    skills: ['React / Next.js', 'TypeScript / JavaScript', 'Tailwind CSS','HTML & CSS', 'Responsive Web Design'],
                   },
                   {
                     num: '02', icon: <Layers size={20} />, label: 'Backend',
                     accent: 'rgba(139,0,0,1)',
                     glow: 'rgba(139,0,0,0.22)',
-                    skills: ['Node.js / Express', 'Flask / FastAPI', 'REST APIs', 'MongoDB', 'PostgreSQL'],
+                    skills: ['Flask / FastAPI', 'REST APIs', 'PostgreSQL / SQLite', 'MongoDB', 'Docker'],
                   },
                   {
                     num: '03', icon: <Brain size={20} />, label: 'ML / AI',
                     accent: 'rgba(160,20,20,1)',
                     glow: 'rgba(160,20,20,0.22)',
-                    skills: ['Python / NumPy', 'PyTorch / GCN', 'XGBoost / Sklearn', 'OpenCV', 'LangChain'],
+                    skills: ['Python / NumPy', 'PyTorch / PyTorch Geometric', 'Scikit-learn / XGBoost', 'OpenCV', 'Gemini API / AI Agents'],
                   },
                 ].map((col, ci) => (
                   <motion.div
