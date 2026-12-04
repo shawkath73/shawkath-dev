@@ -372,7 +372,7 @@ export default function Home() {
                 {/* CTAs */}
                 <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.25 }}
                   style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginBottom: 28 }}>
-                  <a href="https://drive.google.com/file/d/1TMjvUhX1jIlLcNh-AcdO0hGTe98gVwXi/view" className="btn-primary" target="_blank" rel="noopener noreferrer"><ExternalLink size={13} /> Resume</a>
+                  <a href="https://drive.google.com/file/d/1TQcFYBeF3VD4K1mw_CGw1sf9TYWE839X/view?usp=sharing" className="btn-primary" target="_blank" rel="noopener noreferrer"><ExternalLink size={13} /> Resume</a>
                   <Link href="/contact" className="btn-outline">Contact <ArrowRight size={13} /></Link>
                 </motion.div>
 
